@@ -1,3 +1,6 @@
+/* Typography for the app shell and raw HTML pages. */
+body, button, input, select, textarea { font-family: 'IBM Plex Sans', Arial, sans-serif; }
+
 /* MudBlazor owns the shell (app bar, drawer, theme). These rules style the raw-HTML page
    content that hasn't been converted to Mud components yet (the batch page and login), plus a
    few shared helpers. Bare element rules here are lower specificity than MudBlazor's .mud-*
@@ -5,13 +8,13 @@
 
 body {
     margin: 0;
-    background: #1e1e1e;
+    background: #081220;
     color: #d4d4d4;
 }
 
 code {
-    font-family: Consolas, "Courier New", monospace;
-    background: #2d2d2d;
+    font-family: "IBM Plex Mono", Consolas, monospace;
+    background: #17243a;
     padding: 2px 6px;
     border-radius: 3px;
 }
@@ -49,7 +52,7 @@ code {
 }
 
 .kpi-card {
-    border-left: 3px solid #4ec9b0;
+    border-left: 3px solid #22D3EE;
     height: 100%;
 }
 
@@ -81,12 +84,12 @@ code {
 
 .axis-y-conn span {
     right: 0;
-    color: #4ec9b0;
+    color: #22D3EE;
 }
 
 .axis-y-exch span {
     left: 0;
-    color: #8b7cf6;
+    color: #2DD4BF;
 }
 
 .axis-x {
@@ -114,7 +117,7 @@ code {
     height: 9px;
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 2px #252526;
+    box-shadow: 0 0 0 2px #14263A;
     pointer-events: none;
 }
 
@@ -136,8 +139,8 @@ code {
     position: absolute;
     top: 8px;
     transform: translateX(10px);
-    background: #1b1b1b;
-    border: 1px solid #333;
+    background: #0b1422;
+    border: 1px solid #2b4153;
     border-radius: 4px;
     padding: 8px 12px;
     font-size: 0.8rem;
@@ -193,11 +196,11 @@ code {
     height: 10px;
     border-radius: 5px;
     overflow: hidden;
-    background: #2a2a2a;
+    background: #1d2c43;
 }
 
 .batch-seg + .batch-seg {
-    border-left: 1px solid #252526;
+    border-left: 1px solid #14263A;
 }
 
 .batch-legend-row {
@@ -238,12 +241,12 @@ code {
 }
 
 .batch-list::-webkit-scrollbar-thumb {
-    background: #3a3a3a;
+    background: #31445e;
     border-radius: 3px;
 }
 
 .batch-list::-webkit-scrollbar-thumb:hover {
-    background: #4a4a4a;
+    background: #46617f;
 }
 
 .batch-list::-webkit-scrollbar-track {
@@ -254,7 +257,7 @@ code {
     display: flex;
     align-items: center;
     padding: 5px 0;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid #1d2c43;
 }
 
 .batch-row:last-child {
@@ -387,13 +390,13 @@ code {
 }
 
 .log-view {
-    background: #141414;
-    border: 1px solid #2a2a2a;
+    background: #0c1b2a;
+    border: 1px solid #1d2c43;
     border-radius: 4px;
     height: 62vh;
     overflow-y: auto;
     padding: 8px 10px;
-    font-family: Consolas, "Courier New", monospace;
+    font-family: "IBM Plex Mono", Consolas, monospace;
     font-size: 0.82rem;
     line-height: 1.5;
 }
@@ -412,7 +415,7 @@ code {
 }
 
 .log-line:hover {
-    background: #1e1e1e;
+    background: #081220;
 }
 
 .log-ts {
@@ -437,7 +440,7 @@ code {
 }
 
 .log-info .log-lvl {
-    color: #4ec9b0;
+    color: #22D3EE;
 }
 
 .log-warn .log-lvl,
@@ -467,7 +470,7 @@ code {
 
 /* ---------- Login (LoginLayout, non-Mud) ----------
    Hand-written because this page renders before MudBlazor's theme is live. Colours are copied
-   from the MudTheme in MainLayout (primary #4ec9b0 on #1e1e1e / #252526) so the login and the
+   from the MudTheme in MainLayout (primary #22D3EE on #081220 / #14263A) so the login and the
    app read as one product. */
 
 #matrix-rain {
@@ -476,7 +479,7 @@ code {
     width: 100%;
     height: 100%;
     z-index: 0;
-    background: #111111;
+    background: #081220;
 }
 
 .login-page {
@@ -494,11 +497,11 @@ code {
     max-width: 340px;
     padding: 36px 32px 28px;
     text-align: center;
-    background: rgba(37, 37, 38, 0.92);
-    border: 1px solid #333;
+    background: rgba(20, 38, 58, 0.94);
+    border: 1px solid #2b4153;
     border-radius: 10px;
-    /* Depth against the animation, plus the faintest teal edge to tie the card to the rain. */
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(78, 201, 176, 0.08);
+    /* Depth against the animation, plus the faintest cyan edge to tie the card to the rain. */
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 211, 238, 0.08);
     backdrop-filter: blur(3px);
 }
 
@@ -510,9 +513,9 @@ code {
 }
 
 .login-mark {
-    font-family: "Cascadia Mono", Consolas, monospace;
+    font-family: "IBM Plex Mono", Consolas, monospace;
     font-size: 1.5rem;
-    color: #4ec9b0;
+    color: #22D3EE;
     opacity: 0.85;
     /* Terminal caret: the simulator is a tool, and this is cheaper than a logo. */
     animation: maya-caret 1.2s steps(1) infinite;
@@ -522,15 +525,15 @@ code {
     50% { opacity: 0.2; }
 }
 
-/* Same teal as the appbar wordmark after login (Color.Primary #4ec9b0, weight 700), so the
+/* Same cyan as the appbar wordmark after login (Color.Primary #22D3EE, weight 700), so the
    brand does not change colour the moment you sign in. */
 .login-box h1 {
     margin: 0;
     font-size: 2.1rem;
     letter-spacing: 0.18em;
     font-weight: 700;
-    color: #4ec9b0;
-    text-shadow: 0 0 22px rgba(78, 201, 176, 0.45);
+    color: #22D3EE;
+    text-shadow: 0 0 22px rgba(34, 211, 238, 0.45);
 }
 
 .brand-sub {
@@ -549,9 +552,9 @@ code {
 .login-box input[type="password"] {
     width: 100%;
     box-sizing: border-box;
-    background: #1e1e1e;
+    background: #081220;
     color: #d4d4d4;
-    border: 1px solid #444;
+    border: 1px solid #405675;
     border-radius: 6px;
     padding: 11px 13px;
     font-size: 0.95rem;
@@ -564,15 +567,15 @@ code {
 
 .login-box input[type="password"]:focus {
     outline: none;
-    border-color: #4ec9b0;
-    box-shadow: 0 0 0 3px rgba(78, 201, 176, 0.15);
+    border-color: #22D3EE;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
 }
 
 .login-box button[type="submit"] {
     width: 100%;
     padding: 11px 13px;
-    background: #4ec9b0;
-    color: #10241f;
+    background: #22D3EE;
+    color: #081220;
     border: none;
     border-radius: 6px;
     font-size: 0.9rem;
@@ -657,7 +660,7 @@ code {
 
 .batch-row.is-running > td:first-child,
 .batch-detail-row.is-running > td:first-child {
-    border-left-color: rgba(78, 201, 176, 0.65);
+    border-left-color: rgba(34, 211, 238, 0.65);
 }
 
 .batch-row.is-stopped > td:first-child,
@@ -671,7 +674,7 @@ code {
 }
 
 .batch-row.is-running > td {
-    background: rgba(78, 201, 176, 0.028);
+    background: rgba(34, 211, 238, 0.028);
 }
 
 .batch-row.is-stopped > td {

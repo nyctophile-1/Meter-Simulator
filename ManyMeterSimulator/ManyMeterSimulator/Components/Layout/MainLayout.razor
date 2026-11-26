@@ -70,27 +70,33 @@
 
     private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
 
-    // Dark theme tuned to the MAYA identity: teal primary on near-black surfaces.
+    // Dark theme tuned to the MAYA identity: cyan and teal accents on deep navy surfaces.
     private readonly MudTheme _theme = new()
     {
         PaletteDark = new PaletteDark
         {
-            Primary = "#4ec9b0",
-            Secondary = "#0e639c",
-            Background = "#1e1e1e",
-            BackgroundGray = "#181818",
-            Surface = "#252526",
-            AppbarBackground = "#111111",
+            Primary = "#22D3EE",
+            PrimaryContrastText = "#081220",
+            Secondary = "#2DD4BF",
+            SecondaryContrastText = "#081220",
+            Background = "#081220",
+            BackgroundGray = "#0c1b2a",
+            Surface = "#14263A",
+            AppbarBackground = "#0c1b2a",
             AppbarText = "#d4d4d4",
-            DrawerBackground = "#181818",
+            DrawerBackground = "#0c1b2a",
             DrawerText = "#d4d4d4",
             DrawerIcon = "#9aa0a6",
             TextPrimary = "#d4d4d4",
             TextSecondary = "#8a8f98",
             ActionDefault = "#9aa0a6",
-            Divider = "#333333",
+            Divider = "#2b4153",
             Error = "#f48771",
-            Success = "#4ec9b0",
+            Success = "#2DD4BF",
+        },
+        Typography = new Typography
+        {
+            Default = new DefaultTypography { FontFamily = new[] { "IBM Plex Sans", "Arial", "sans-serif" } },
         },
         LayoutProperties = new LayoutProperties
         {

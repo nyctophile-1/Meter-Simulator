@@ -1,5 +1,5 @@
 // Matrix-style rain behind the login card. Simulation is the product, so the reference is the
-// point — but it is drawn in the MAYA teal (#4ec9b0) rather than the classic bright green, and
+// point — but it is drawn in the MAYA cyan (#22D3EE) rather than the classic bright green, and
 // kept at low opacity, so it reads as the same theme as the rest of the app rather than a
 // costume bolted onto it.
 //
@@ -14,7 +14,7 @@
 
     const CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>[]{}/\\|=+*';
     const FONT_SIZE = 16;
-    const TEAL = '#4ec9b0';
+    const CYAN = '#22D3EE';
     const FRAME_MS = 50;   // ~20fps: the effect wants discrete stepping, not smooth motion.
 
     // The canvas currently being animated, or null. Identity comparison against the live DOM is
@@ -75,7 +75,7 @@
 
             // Translucent wash rather than a clear: this is what leaves the fading tail behind
             // each glyph. It must match the page background or the trails tint over time.
-            ctx.fillStyle = 'rgba(17, 17, 17, 0.08)';
+            ctx.fillStyle = 'rgba(8, 18, 32, 0.08)';
             ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
 
             ctx.font = FONT_SIZE + 'px "Cascadia Mono", "Consolas", monospace';
@@ -85,7 +85,7 @@
                 const lead = Math.random() > 0.975;
 
                 // Leading glyph brighter than its tail, which is what gives the rain direction.
-                ctx.fillStyle = lead ? '#d4d4d4' : TEAL;
+                ctx.fillStyle = lead ? '#d4d4d4' : CYAN;
                 ctx.globalAlpha = lead ? 0.55 : 0.28;
                 ctx.fillText(char, i * FONT_SIZE, drops[i] * FONT_SIZE);
 
