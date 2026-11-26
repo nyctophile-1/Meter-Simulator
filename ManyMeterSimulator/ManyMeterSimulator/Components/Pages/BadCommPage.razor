@@ -85,7 +85,7 @@
     else
     {
         <div class="batch-bar">
-            <div class="batch-seg" style="width:@F(_composition.PercentOf(_composition.Healthy))%;background:#4ec9b0;"></div>
+            <div class="batch-seg" style="width:@F(_composition.PercentOf(_composition.Healthy))%;background:#22D3EE;"></div>
             <div class="batch-seg" style="width:@F(_composition.PercentOf(_composition.BadComm))%;background:#e0a458;"></div>
             <div class="batch-seg" style="width:@F(_composition.PercentOf(_composition.NonComm))%;background:#f48771;"></div>
         </div>
@@ -639,7 +639,7 @@ else
 
     private IEnumerable<(string Label, string Color, long Count)> CompositionSegments => new[]
     {
-        ("Healthy", "#4ec9b0", _composition.Healthy),
+        ("Healthy", "#22D3EE", _composition.Healthy),
         ("Bad-comm", "#e0a458", _composition.BadComm),
         ("Non-comm", "#f48771", _composition.NonComm),
     };

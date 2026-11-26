@@ -112,7 +112,7 @@
         @{
             RamCapacityPrediction pred = RamCapacityPredictor.PredictCurrentProcess(Sessions.LiveMeterCount);
         }
-        <MudAlert Severity="Severity.Normal" Dense="true" Variant="Variant.Outlined" Class="mt-3" Style="border-color: rgba(78, 201, 176, 0.3); background: rgba(78, 201, 176, 0.05);">
+        <MudAlert Severity="Severity.Normal" Dense="true" Variant="Variant.Outlined" Class="mt-3" Style="border-color: rgba(34, 211, 238, 0.3); background: rgba(34, 211, 238, 0.05);">
             <div class="d-flex align-center justify-space-between" style="font-size: 0.8rem;">
                 <span>
                     <strong>RAM Meter Capacity:</strong> Max <strong>~@pred.PredictedMaxAdditionalMeters.ToString("N0")</strong> additional meters predicted
@@ -520,7 +520,7 @@ else
     /// </summary>
     private (string Label, string Color, string Title) Comm(MeterBatch batch)
     {
-        const string Green = "#4ec9b0";
+        const string Green = "#22D3EE";
         const string Red = "#f48771";
         const string Grey = "#8a8f98";
 
