@@ -1298,6 +1298,8 @@ namespace MeterSimulator.DLMS
 
         protected override void PreRead(ValueEventArgs[] args)
         {
+            _invocationCounterRead = args.Length > 0 && args.All(arg =>
+                arg.Target?.LogicalName == "0.0.43.1.3.255" && arg.Index == 2);
             foreach (var arg in args)
             {
                 if (ReadFota(arg))

@@ -25,6 +25,11 @@ public sealed class SimulatedMeterSimBridge : IMeterSimBridge
         return requestFrame;
     }
 
+    public void ResponseSent(MeterRef meter, byte[] response)
+    {
+        // The framing-only bridge has no commands.
+    }
+
     public void ResetAssociation(MeterRef meter)
     {
         // The framing-only bridge has no association state.

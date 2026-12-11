@@ -6,27 +6,65 @@ namespace MeterSimulator.DLMS;
 public partial class DLMSServerSession
 {
     private long _successfulCommands;
-    private bool _successfulResponse;
     private bool _associationAction;
+    private bool _invocationCounterRead;
     private bool _pendingBlockSuccess;
+    private bool _pendingOperation;
+    private bool _commandSucceeded;
+    private byte[]? _pendingReleaseResponse;
 
     public long SuccessfulCommands => Interlocked.Read(ref _successfulCommands);
 
     public override void HandleRequest(GXServerReply reply)
     {
-        _successfulResponse = false;
+        _associationAction = false;
+        _invocationCounterRead = false;
+        _pendingReleaseResponse = null;
         base.HandleRequest(reply);
 
-        if (_successfulResponse && reply.Reply is { Length: > 0 })
+        if (reply.Command == Command.Aarq)
         {
-            Interlocked.Increment(ref _successfulCommands);
+            ResetCommandSession();
         }
+        else if (reply.Command == Command.ReleaseRequest)
+        {
+            // The brain uses WRAPPER framing; a service error is not a release response.
+            bool complete = _commandSucceeded && !_pendingOperation &&
+                reply.Reply is { Length: > 8 } && reply.Reply[8] == (byte)Command.ReleaseResponse;
+            ResetCommandSession();
+            if (complete) _pendingReleaseResponse = reply.Reply;
+        }
+    }
+
+    public bool RecordResponseSent(byte[] response)
+    {
+        if (_pendingReleaseResponse is null || !ReferenceEquals(response, _pendingReleaseResponse))
+            return false;
+
+        _pendingReleaseResponse = null;
+        Interlocked.Increment(ref _successfulCommands);
+        return true;
+    }
+
+    public void ResetCommandSession()
+    {
+        _commandSucceeded = false;
+        _pendingOperation = false;
+        _pendingBlockSuccess = false;
+        _pendingReleaseResponse = null;
     }
 
     private void ObserveCommandResponse(byte[]? pdu, bool finalBlock)
     {
         if (pdu is not null)
         {
+            if (pdu.Length == 0 || _invocationCounterRead ||
+                (Command)pdu[0] is not (Command.GetResponse or Command.SetResponse or Command.MethodResponse) ||
+                ((Command)pdu[0] == Command.MethodResponse && _associationAction))
+                return;
+
+            _commandSucceeded = false;
+            _pendingOperation = true;
             try
             {
                 _pendingBlockSuccess = IsSuccessfulResponse(pdu);
@@ -38,9 +76,10 @@ public partial class DLMSServerSession
             }
         }
 
-        if (finalBlock)
+        if (finalBlock && _pendingOperation)
         {
-            _successfulResponse |= _pendingBlockSuccess;
+            _commandSucceeded = _pendingBlockSuccess;
+            _pendingOperation = false;
             _pendingBlockSuccess = false;
         }
     }

@@ -132,6 +132,16 @@ public sealed class MeterSessionManager
     public DLMSServerSession GetOrCreate(MeterRef meter)
         => GetOrCreate(meter, _sessions);
 
+    public bool RecordResponseSent(MeterRef meter, byte[] response)
+    {
+        if (!_sessions.TryGetValue(meter.Index, out Lazy<DLMSServerSession>? existing)
+            || !existing.IsValueCreated)
+            return false;
+
+        DLMSServerSession session = existing.Value;
+        lock (session) return session.RecordResponseSent(response);
+    }
+
     public void ResetAssociation(MeterRef meter)
     {
         if (!_sessions.TryGetValue(meter.Index, out Lazy<DLMSServerSession>? existing)
@@ -145,6 +155,7 @@ public sealed class MeterSessionManager
         lock (session)
         {
             uint invocationCounter = session.Ciphering.InvocationCounter;
+            session.ResetCommandSession();
             session.Reset();
 
             // A TCP reconnect must not rewind the meter's security counter.

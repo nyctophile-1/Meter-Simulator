@@ -48,17 +48,15 @@ public sealed class BrainMeterSimBridge : IMeterSimBridge
         {
             lock (session)
             {
-                long before = session.SuccessfulCommands;
-                byte[] response = session.HandleRequest(requestFrame) ?? Array.Empty<byte>();
-
-                if (session.SuccessfulCommands > before)
-                {
-                    _metrics.RecordCommandSucceeded(meter.Nic);
-                }
-
-                return response;
+                return session.HandleRequest(requestFrame) ?? Array.Empty<byte>();
             }
         }, cancellationToken);
+    }
+
+    public void ResponseSent(MeterRef meter, byte[] response)
+    {
+        if (_sessions.RecordResponseSent(meter, response))
+            _metrics.RecordCommandSucceeded(meter.Nic);
     }
 
     public void ResetAssociation(MeterRef meter)

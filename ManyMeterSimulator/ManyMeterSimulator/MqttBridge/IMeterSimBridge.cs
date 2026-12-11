@@ -21,5 +21,7 @@ public interface IMeterSimBridge
 {
     Task<byte[]> ExchangeAsync(MeterRef meter, byte[] requestFrame, CancellationToken cancellationToken);
 
+    void ResponseSent(MeterRef meter, byte[] response);
+
     void ResetAssociation(MeterRef meter);
 }

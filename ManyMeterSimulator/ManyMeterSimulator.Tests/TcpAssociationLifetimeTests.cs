@@ -27,6 +27,43 @@ namespace ManyMeterSimulator.Tests;
 public sealed class TcpAssociationLifetimeTests
 {
     [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task CommandCounterWaitsForReleaseResponseOnTheWire(bool release)
+    {
+        await using var harness = new Harness();
+        await harness.StartAsync();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        using var connection = await harness.ConnectAsync(timeout.Token);
+        NetworkStream stream = connection.GetStream();
+        var publicClient = new GXDLMSClient(true, 16, 1, Authentication.None, null, InterfaceType.WRAPPER);
+        publicClient.ParseAAREResponse((await ExchangeAsync(stream, publicClient,
+            publicClient.AARQRequest()[0], timeout.Token)).Data);
+        Assert.Equal(0, (await ExchangeAsync(stream, publicClient,
+            publicClient.Read(new GXDLMSData("0.0.43.1.3.255"), 2)[0], timeout.Token)).Error);
+        Assert.Equal(Command.ReleaseResponse, (await ExchangeAsync(stream, publicClient,
+            Assert.Single(publicClient.ReleaseRequest()), timeout.Token)).Command);
+        Assert.Equal(0, harness.Metrics.Snapshot(1).TotalSuccessfulCommands);
+
+        var secure = SecureClient();
+        await AuthenticateAsync(stream, secure, timeout.Token);
+        var clock = new GXDLMSClock("0.0.1.0.0.255");
+        Assert.Equal(0, (await ExchangeAsync(stream, secure, secure.Read(clock, 2)[0], timeout.Token)).Error);
+        Assert.Equal(0, (await ExchangeAsync(stream, secure, secure.Read(clock, 2)[0], timeout.Token)).Error);
+        Assert.Equal(0, harness.Metrics.Snapshot(1).TotalSuccessfulCommands);
+
+        if (release)
+            Assert.Equal(Command.ReleaseResponse, (await ExchangeAsync(stream, secure,
+                Assert.Single(secure.ReleaseRequest()), timeout.Token)).Command);
+
+        connection.Client.Shutdown(SocketShutdown.Send);
+        await harness.WaitForNoSessionsAsync(timeout.Token);
+        Assert.Equal(release ? 1 : 0, harness.Metrics.Snapshot(0).TotalSuccessfulCommands);
+        Assert.Equal(release ? 1 : 0, harness.Brains.GetOrCreate(harness.Meter).SuccessfulCommands);
+        Assert.Equal(release ? 8 : 7, harness.Metrics.Snapshot(0).TotalExchanges);
+    }
+
+    [Theory]
     [InlineData("peer-close")]
     [InlineData("partial-frame")]
     [InlineData("idle-timeout")]
@@ -196,7 +233,7 @@ public sealed class TcpAssociationLifetimeTests
             var tcpOptions = Options.Create(new TcpOptions { ListenPort = port, ShutdownDrainSeconds = 0 });
             Brains = new MeterSessionManager(meters, templates, Options.Create(new BrainOptions()),
                 tcpOptions, NullLogger<MeterSessionManager>.Instance);
-            var metrics = new SimulatorMetrics();
+            var metrics = Metrics;
             var config = new RuntimeConfig();
             var bridge = new BrainMeterSimBridge(Brains, NullLogger<BrainMeterSimBridge>.Instance, metrics);
             service = new TcpNicListenerService(NullLogger<TcpNicListenerService>.Instance, tcpOptions,
@@ -206,6 +243,7 @@ public sealed class TcpAssociationLifetimeTests
         }
 
         public SessionRegistry Sessions { get; } = new();
+        public SimulatorMetrics Metrics { get; } = new();
         public MeterSessionManager Brains { get; }
         public MeterRef Meter { get; } = MeterRef.FromTcpAddress(IPAddress.IPv6Loopback);
 

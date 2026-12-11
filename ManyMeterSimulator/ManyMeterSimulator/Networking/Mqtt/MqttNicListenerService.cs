@@ -643,6 +643,7 @@ public sealed class MqttNicListenerService : BackgroundService, IMqttPushPublish
             return;
         }
 
+        int repliesRemaining = publishes.Count;
         foreach (NicPublish publish in publishes)
         {
             if (item.Options.CaptureRawMessages)
@@ -660,6 +661,9 @@ public sealed class MqttNicListenerService : BackgroundService, IMqttPushPublish
                     item.Meter, decoded.FrameId, item.Source.Binding);
                 return;
             }
+
+            if (--repliesRemaining == 0)
+                _bridge.ResponseSent(item.Meter, response);
 
             if (item.Options.InterFragmentDelayMs > 0 && publishes.Count > 1)
             {

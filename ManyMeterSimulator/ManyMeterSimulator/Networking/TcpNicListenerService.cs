@@ -275,7 +275,9 @@ public class TcpNicListenerService : BackgroundService
 
                     if (response.Length > 0)
                     {
-                        await writer.WriteAsync(response, sessionToken);
+                        FlushResult sent = await writer.WriteAsync(response, sessionToken);
+                        if (!sent.IsCanceled && !sent.IsCompleted)
+                            _bridge.ResponseSent(state.Meter, response);
                     }
                     state.Touch();
 
