@@ -48,8 +48,8 @@
                     </MudText>
                 </div>
                 <div class="d-flex align-center gap-4 activity-legend">
-                    <span class="legend-item"><span class="legend-dot" style="background:#22D3EE;"></span>Active DLMS sessions</span>
-                    <span class="legend-item"><span class="legend-dot" style="background:#2DD4BF;"></span>Exchanges/sec</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--tv-brand);"></span>Active DLMS sessions</span>
+                    <span class="legend-item"><span class="legend-dot" style="background:var(--tv-chart-secondary);"></span>Exchanges/sec</span>
                 </div>
             </div>
 
@@ -75,32 +75,32 @@
                              aria-label="Active DLMS sessions and exchanges per second over time">
                             <defs>
                                 <linearGradient id="grad-conn" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.45" />
-                                    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+                                    <stop offset="0%" stop-color="var(--tv-brand)" stop-opacity="0.45" />
+                                    <stop offset="100%" stop-color="var(--tv-brand)" stop-opacity="0" />
                                 </linearGradient>
                                 <linearGradient id="grad-exch" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.40" />
-                                    <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0" />
+                                    <stop offset="0%" stop-color="var(--tv-chart-secondary)" stop-opacity="0.40" />
+                                    <stop offset="100%" stop-color="var(--tv-chart-secondary)" stop-opacity="0" />
                                 </linearGradient>
                             </defs>
 
                             @* Horizontal gridlines aligned with the axis ticks *@
                             @foreach (var t in Ticks(_connMax))
                             {
-                                <line x1="0" y1="@F(t.Y * 300)" x2="1000" y2="@F(t.Y * 300)" stroke="#333" stroke-width="1"
+                                <line x1="0" y1="@F(t.Y * 300)" x2="1000" y2="@F(t.Y * 300)" stroke="var(--tv-rule)" stroke-width="1"
                                       vector-effect="non-scaling-stroke" stroke-dasharray="3 4" />
                             }
 
                             <path d="@_exchArea" fill="url(#grad-exch)" stroke="none" />
                             <path d="@_connArea" fill="url(#grad-conn)" stroke="none" />
-                            <path d="@_exchLine" fill="none" stroke="#2DD4BF" stroke-width="2.5"
+                            <path d="@_exchLine" fill="none" stroke="var(--tv-chart-secondary)" stroke-width="2.5" stroke-dasharray="8 5"
                                   vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
-                            <path d="@_connLine" fill="none" stroke="#22D3EE" stroke-width="2.5"
+                            <path d="@_connLine" fill="none" stroke="var(--tv-brand)" stroke-width="2.5"
                                   vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round" />
 
                             @if (HasHoverData)
                             {
-                                <line x1="@F(HoverX)" y1="0" x2="@F(HoverX)" y2="300" stroke="#8a8f98"
+                                <line x1="@F(HoverX)" y1="0" x2="@F(HoverX)" y2="300" stroke="var(--tv-muted)"
                                       stroke-width="1" vector-effect="non-scaling-stroke" />
                             }
                         </svg>
@@ -112,18 +112,18 @@
                            not index into them. *@
                         @if (HasHoverData)
                         {
-                            <span class="plot-dot" style="left:@(F(HoverPct))%;top:@(F(_connNorm[_hover] * 100))%;background:#22D3EE;"></span>
-                            <span class="plot-dot" style="left:@(F(HoverPct))%;top:@(F(_exchNorm[_hover] * 100))%;background:#2DD4BF;"></span>
+                            <span class="plot-dot" style="left:@(F(HoverPct))%;top:@(F(_connNorm[_hover] * 100))%;background:var(--tv-brand);"></span>
+                            <span class="plot-dot" style="left:@(F(HoverPct))%;top:@(F(_exchNorm[_hover] * 100))%;background:var(--tv-chart-secondary);"></span>
 
                             <div class="plot-tip @(HoverPct > 60 ? "flip" : "")" style="left:@(F(HoverPct))%;">
                                 <div class="tip-time">@HoverLabel</div>
                                 <div class="tip-row">
-                                    <span class="legend-dot" style="background:#22D3EE;"></span>
+                                    <span class="legend-dot" style="background:var(--tv-brand);"></span>
                                     <span class="tip-label">Active DLMS sessions</span>
                                     <span class="tip-val">@_activeHistory[_hover].ToString("N0")</span>
                                 </div>
                                 <div class="tip-row">
-                                    <span class="legend-dot" style="background:#2DD4BF;"></span>
+                                    <span class="legend-dot" style="background:var(--tv-chart-secondary);"></span>
                                     <span class="tip-label">Exchanges/sec</span>
                                     <span class="tip-val">@_exchangesPerSecHistory[_hover].ToString("N1")</span>
                                 </div>
@@ -238,7 +238,7 @@
                 </MudItem>
             </MudGrid>
 
-            <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 1rem 0; flex-shrink: 0;"></div>
+            <div style="height: 1px; background: var(--tv-rule); margin: 1rem 0; flex-shrink: 0;"></div>
 
             <div class="d-flex align-center justify-space-between mb-1">
                 <MudText Typo="Typo.body2">Meters materialized (live / provisioned)</MudText>
@@ -248,19 +248,19 @@
             </div>
             <MudProgressLinear Color="Color.Info" Value="@MaterializedPercent" Size="Size.Large" Rounded="true" />
 
-            <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 1rem 0; flex-shrink: 0;"></div>
+            <div style="height: 1px; background: var(--tv-rule); margin: 1rem 0; flex-shrink: 0;"></div>
 
             @{
                 RamCapacityPrediction ramPred = RamCapacityPredictor.PredictCurrentProcess(_liveMeters);
             }
             <div class="d-flex align-center justify-space-between mb-1">
                 <MudText Typo="Typo.body2">Predicted RAM Fleet Capacity</MudText>
-                <MudText Typo="Typo.body2" Style="font-weight: 600; color: #22D3EE;">
+                <MudText Typo="Typo.body2" Style="font-weight: 600; color: var(--tv-brand);">
                     @_liveMeters.ToString("N0") / ~@ramPred.PredictedMaxTotalMeters.ToString("N0") max meters
                 </MudText>
             </div>
             <MudProgressLinear Color="Color.Success" Value="@ramPred.CurrentUsagePercent(_liveMeters)" Size="Size.Large" Rounded="true" />
-            <div class="d-flex justify-space-between mt-1" style="font-size: 0.725rem; color: #8a8f98;">
+            <div class="d-flex justify-space-between mt-1" style="font-size: 0.725rem; color: var(--tv-muted);">
                 <span>RAM Free: @ramPred.FreeRamMb.ToString("N0") MB (1 GB OS buffer reserved)</span>
                 <span>Avg: ~@ramPred.AvgKbPerMeter.ToString("N1") KB/meter</span>
             </div>
@@ -309,7 +309,7 @@
                     }
                 </div>
 
-                <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 0.75rem 0; flex-shrink: 0;"></div>
+                <div style="height: 1px; background: var(--tv-rule); margin: 0.75rem 0; flex-shrink: 0;"></div>
 
                 <div class="batch-list mt-1">
                     @foreach (var b in _batches)
@@ -351,9 +351,9 @@
             else
             {
                 <div class="batch-bar">
-                    <div class="batch-seg" style="width:@F(PushPercentOf(_snap.TotalPushMetersSent))%;background:#22D3EE;"
+                    <div class="batch-seg" style="width:@F(PushPercentOf(_snap.TotalPushMetersSent))%;background:var(--tv-brand);"
                          title="Sent: @_snap.TotalPushMetersSent.ToString("N0")"></div>
-                    <div class="batch-seg" style="width:@F(PushPercentOf(_snap.TotalPushMetersFailed))%;background:#f48771;"
+                    <div class="batch-seg" style="width:@F(PushPercentOf(_snap.TotalPushMetersFailed))%;background:var(--tv-error);"
                          title="Failed: @_snap.TotalPushMetersFailed.ToString("N0")"></div>
                 </div>
 
@@ -428,9 +428,9 @@
                             <MudSelectItem Value="CommunicationDirection.Push">Push</MudSelectItem>
                         </MudSelect>
                         <div class="batch-bar">
-                            <div class="batch-seg" style="width:@F(_comms.PercentOf(_comms.Healthy))%;background:#22D3EE;"></div>
-                            <div class="batch-seg" style="width:@F(_comms.PercentOf(_comms.BadComm))%;background:#e0a458;"></div>
-                            <div class="batch-seg" style="width:@F(_comms.PercentOf(_comms.NonComm))%;background:#f48771;"></div>
+                            <div class="batch-seg" style="width:@F(_comms.PercentOf(_comms.Healthy))%;background:var(--tv-brand);"></div>
+                            <div class="batch-seg" style="width:@F(_comms.PercentOf(_comms.BadComm))%;background:var(--tv-warn);"></div>
+                            <div class="batch-seg" style="width:@F(_comms.PercentOf(_comms.NonComm))%;background:var(--tv-error);"></div>
                         </div>
                         <div class="batch-legend mt-3">
                             @foreach (var seg in CommsSegments)
@@ -716,24 +716,24 @@
 
     private IEnumerable<(string Label, string Color, int Batches, long Meters)> BatchSegments => new[]
     {
-        ("Running", "#22D3EE", _runningBatches, _batches.Where(b => b.Status == BatchStatus.Running).Sum(b => b.Count)),
+        ("Running", "var(--tv-brand)", _runningBatches, _batches.Where(b => b.Status == BatchStatus.Running).Sum(b => b.Count)),
         ("Starting", "#3b82f6", _startingBatches, _batches.Where(b => b.Status == BatchStatus.Starting).Sum(b => b.Count)),
-        ("Stopped", "#e0a458", _stoppedBatches, _batches.Where(b => b.Status == BatchStatus.Stopped).Sum(b => b.Count)),
+        ("Stopped", "var(--tv-warn)", _stoppedBatches, _batches.Where(b => b.Status == BatchStatus.Stopped).Sum(b => b.Count)),
         ("Not started", "#6b7178", _notStartedBatches, _batches.Where(b => b.Status == BatchStatus.NotStarted).Sum(b => b.Count)),
     };
 
     private IEnumerable<(string Label, string Color, long Count)> CommsSegments => new[]
     {
-        ("Healthy", "#22D3EE", _comms.Healthy),
-        ("Bad-comm", "#e0a458", _comms.BadComm),
-        ("Non-comm", "#f48771", _comms.NonComm),
+        ("Healthy", "var(--tv-brand)", _comms.Healthy),
+        ("Bad-comm", "var(--tv-warn)", _comms.BadComm),
+        ("Non-comm", "var(--tv-error)", _comms.NonComm),
     };
 
     private static string StatusColor(BatchStatus status) => status switch
     {
-        BatchStatus.Running => "#22D3EE",
+        BatchStatus.Running => "var(--tv-brand)",
         BatchStatus.Starting => "#3b82f6",
-        BatchStatus.Stopped => "#e0a458",
+        BatchStatus.Stopped => "var(--tv-warn)",
         _ => "#6b7178",
     };
 
@@ -750,7 +750,7 @@
     // Only turns red once something has actually failed, so a clean run doesn't sit there looking
     // alarming at zero.
     private string PushFailedStyle =>
-        _snap.TotalPushMetersFailed > 0 ? "font-weight:600;color:#f48771;" : "font-weight:600;";
+        _snap.TotalPushMetersFailed > 0 ? "font-weight:600;color:var(--tv-error);" : "font-weight:600;";
 
     private double PushPercentOf(long count) =>
         _snap.TotalPushMetersAttempted == 0 ? 0 : (double)count / _snap.TotalPushMetersAttempted * 100;

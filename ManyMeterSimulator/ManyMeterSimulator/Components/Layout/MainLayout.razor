@@ -1,6 +1,7 @@
 @inherits LayoutComponentBase
+@inject IJSRuntime JS
 
-<MudThemeProvider Theme="_theme" IsDarkMode="true" />
+<MudThemeProvider Theme="_theme" IsDarkMode="_isDarkMode" />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
@@ -8,13 +9,18 @@
 <MudLayout>
     <MudAppBar Elevation="1" Dense="true">
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start"
-                       OnClick="ToggleDrawer" Ripple="false" Class="app-hamburger" />
+                       OnClick="ToggleDrawer" Ripple="false" Class="app-hamburger" aria-label="Toggle navigation" />
         <MudText Typo="Typo.h6" Color="Color.Primary" Class="mr-6" Style="font-weight:700;letter-spacing:1px;">MAYA</MudText>
         <MudText Typo="Typo.body2" Class="mud-text-secondary d-none d-sm-flex">Many-Meter Simulator</MudText>
         <MudSpacer />
         <div class="mr-6 d-none d-sm-flex align-center">
             <HostStats />
         </div>
+        <MudTooltip Text="@(_isDarkMode ? "Switch to light theme" : "Switch to dark theme")">
+            <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                           Color="Color.Inherit" Size="Size.Small" OnClick="ToggleTheme"
+                           aria-label="@(_isDarkMode ? "Switch to light theme" : "Switch to dark theme")" />
+        </MudTooltip>
         <AuthorizeView>
             <Authorized>
                 @if (context.User.IsInRole(AppRoles.Admin))
@@ -67,36 +73,51 @@
 
 @code {
     private bool _drawerOpen = true;
+    private bool _isDarkMode;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _isDarkMode = await JS.InvokeAsync<bool>("mayaTheme.isDark");
+            StateHasChanged();
+        }
+    }
+
+    private async Task ToggleTheme()
+    {
+        _isDarkMode = !_isDarkMode;
+        await JS.InvokeVoidAsync("mayaTheme.setDark", _isDarkMode);
+    }
 
     private void ToggleDrawer() => _drawerOpen = !_drawerOpen;
 
-    // Dark theme tuned to the MAYA identity: cyan and teal accents on deep navy surfaces.
+    // KDS semantic colours, adapted to MudBlazor and shared with site.css.
     private readonly MudTheme _theme = new()
     {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#1773be", PrimaryContrastText = "#ffffff",
+            Secondary = "#105287", SecondaryContrastText = "#ffffff",
+            Background = "#f5f5fa", BackgroundGray = "#ebebf0", Surface = "#ffffff",
+            AppbarBackground = "#ffffff", AppbarText = "#27272a",
+            DrawerBackground = "#ffffff", DrawerText = "#27272a", DrawerIcon = "#64646d",
+            TextPrimary = "#27272a", TextSecondary = "#64646d", ActionDefault = "#64646d",
+            Divider = "#dddde3", Error = "#cf1322", Success = "#079449", Warning = "#b64f00"
+        },
         PaletteDark = new PaletteDark
         {
-            Primary = "#22D3EE",
-            PrimaryContrastText = "#081220",
-            Secondary = "#2DD4BF",
-            SecondaryContrastText = "#081220",
-            Background = "#081220",
-            BackgroundGray = "#0c1b2a",
-            Surface = "#14263A",
-            AppbarBackground = "#0c1b2a",
-            AppbarText = "#d4d4d4",
-            DrawerBackground = "#0c1b2a",
-            DrawerText = "#d4d4d4",
-            DrawerIcon = "#9aa0a6",
-            TextPrimary = "#d4d4d4",
-            TextSecondary = "#8a8f98",
-            ActionDefault = "#9aa0a6",
-            Divider = "#2b4153",
-            Error = "#f48771",
-            Success = "#2DD4BF",
+            Primary = "#458fcb", PrimaryContrastText = "#06111c",
+            Secondary = "#78da90", SecondaryContrastText = "#06111c",
+            Background = "#06111c", BackgroundGray = "#132f44", Surface = "#0a1d30",
+            AppbarBackground = "#0a1d30", AppbarText = "#ffffff",
+            DrawerBackground = "#0a1d30", DrawerText = "#ffffff", DrawerIcon = "#a0a1aa",
+            TextPrimary = "#ffffff", TextSecondary = "#a0a1aa", ActionDefault = "#a0a1aa",
+            Divider = "#193e5b", Error = "#ff9795", Success = "#78da90", Warning = "#ffb56c"
         },
         Typography = new Typography
         {
-            Default = new DefaultTypography { FontFamily = new[] { "IBM Plex Sans", "Arial", "sans-serif" } },
+            Default = new DefaultTypography { FontFamily = new[] { "GT Walsheim Pro", "system-ui", "Segoe UI", "sans-serif" } },
         },
         LayoutProperties = new LayoutProperties
         {

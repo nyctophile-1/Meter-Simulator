@@ -19,7 +19,7 @@
         height: calc(100vh - 160px);
         overflow-y: auto;
         padding-right: 1.25rem;
-        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-right: 1px solid var(--tv-rule);
     }
 
     .faq-sidebar::-webkit-scrollbar {
@@ -27,7 +27,7 @@
     }
 
     .faq-sidebar::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--tv-rule);
         border-radius: 2px;
     }
     
@@ -52,8 +52,8 @@
     }
     
     .faq-question-item {
-        background: rgba(255, 255, 255, 0.01);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: var(--tv-surface);
+        border: 1px solid var(--tv-rule);
         border-radius: 8px;
         padding: 0.875rem 1rem;
         cursor: pointer;
@@ -64,8 +64,8 @@
     }
     
     .faq-question-item:hover {
-        background: rgba(255, 255, 255, 0.03);
-        border-color: rgba(255, 255, 255, 0.1);
+        background: var(--tv-soft);
+        border-color: var(--tv-rule);
         transform: translateX(4px);
     }
     
@@ -96,8 +96,8 @@
     }
     
     .faq-answer-card {
-        background: rgba(15, 15, 25, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--tv-surface);
+        border: 1px solid var(--tv-rule);
         border-radius: 12px;
         padding: 2.5rem;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
@@ -192,8 +192,8 @@
     }
     
     .metric-card {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: var(--tv-surface);
+        border: 1px solid var(--tv-rule);
         border-radius: 8px;
         padding: 1.25rem 1rem;
         text-align: center;
@@ -205,7 +205,7 @@
     }
     
     .metric-card:hover {
-        background: rgba(255, 255, 255, 0.04);
+        background: var(--tv-soft);
         border-color: rgba(var(--mud-palette-primary-rgb), 0.2);
         transform: translateY(-2px);
     }
@@ -311,7 +311,7 @@
                     <h2 class="active-faq-title">@SelectedQuestion.Question</h2>
                 </div>
                 
-                <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin-bottom: 1.25rem; flex-shrink: 0;"></div>
+                <div style="height: 1px; background: var(--tv-rule); margin-bottom: 1.25rem; flex-shrink: 0;"></div>
                 
                 <div class="active-faq-body">
                     @((MarkupString)FormatAnswer(SelectedQuestion.Answer))

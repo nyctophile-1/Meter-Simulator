@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MAYA</title>
     <base href="/" />
+    <script src="@Assets["js/theme.js"]"></script>
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="_content/MudBlazor/MudBlazor.min.css" />
     @* @Assets[] resolves to the fingerprinted URL produced by MapStaticAssets, so an edit here
@@ -16,8 +17,6 @@
     <Routes @rendermode="InteractiveServer" />
     <script src="_framework/blazor.web.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
-    @* No-ops unless the login page put #matrix-rain on the page. *@
-    <script src="@Assets["js/matrix-rain.js"]"></script>
     <script>
         window.mayaScrollToBottom = (el) => { if (el) { el.scrollTop = el.scrollHeight; } };
         window.mayaDownload = (url) => {

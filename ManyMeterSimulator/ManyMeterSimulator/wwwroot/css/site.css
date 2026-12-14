@@ -1,5 +1,8 @@
+/* KDS semantic tokens adapted for MAYA. */
+:root { color-scheme: light; --tv-bg: #f5f5fa; --tv-surface: #fff; --tv-ink: #27272a; --tv-muted: #64646d; --tv-rule: #dddde3; --tv-soft: #ecf4fa; --tv-brand: #1773be; --tv-chart-secondary: #007d3a; --tv-error: #cf1322; --tv-error-soft: #fff1f0; --tv-warn: #b64f00; --tv-focus: #accde8; }
+:root[data-theme="dark"] { color-scheme: dark; --tv-bg: #06111c; --tv-surface: #0a1d30; --tv-ink: #fff; --tv-muted: #a0a1aa; --tv-rule: #193e5b; --tv-soft: #132f44; --tv-brand: #458fcb; --tv-chart-secondary: #78da90; --tv-error: #ff9795; --tv-error-soft: #351114; --tv-warn: #ffb56c; --tv-focus: #245a80; }
 /* Typography for the app shell and raw HTML pages. */
-body, button, input, select, textarea { font-family: 'IBM Plex Sans', Arial, sans-serif; }
+body, button, input, select, textarea { font-family: 'GT Walsheim Pro', system-ui, 'Segoe UI', sans-serif; }
 
 /* MudBlazor owns the shell (app bar, drawer, theme). These rules style the raw-HTML page
    content that hasn't been converted to Mud components yet (the batch page and login), plus a
@@ -8,19 +11,19 @@ body, button, input, select, textarea { font-family: 'IBM Plex Sans', Arial, san
 
 body {
     margin: 0;
-    background: #081220;
-    color: #d4d4d4;
+    background: var(--tv-bg);
+    color: var(--tv-ink);
 }
 
 code {
     font-family: "IBM Plex Mono", Consolas, monospace;
-    background: #17243a;
+    background: var(--tv-soft);
     padding: 2px 6px;
     border-radius: 3px;
 }
 
 .muted {
-    color: #8a8f98;
+    color: var(--tv-muted);
 }
 
 /* ---------- Dashboard ---------- */
@@ -52,7 +55,7 @@ code {
 }
 
 .kpi-card {
-    border-left: 3px solid #22D3EE;
+    border-left: 3px solid var(--tv-brand);
     height: 100%;
 }
 
@@ -84,19 +87,19 @@ code {
 
 .axis-y-conn span {
     right: 0;
-    color: #22D3EE;
+    color: var(--tv-brand);
 }
 
 .axis-y-exch span {
     left: 0;
-    color: #2DD4BF;
+    color: var(--tv-chart-secondary);
 }
 
 .axis-x {
     display: flex;
     justify-content: space-between;
     font-size: 0.75rem;
-    color: #a8adb5;
+    color: var(--tv-muted);
     padding-top: 8px;
 }
 
@@ -117,7 +120,7 @@ code {
     height: 9px;
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 0 2px #14263A;
+    box-shadow: 0 0 0 2px var(--tv-surface);
     pointer-events: none;
 }
 
@@ -139,8 +142,8 @@ code {
     position: absolute;
     top: 8px;
     transform: translateX(10px);
-    background: #0b1422;
-    border: 1px solid #2b4153;
+    background: var(--tv-surface);
+    border: 1px solid var(--tv-rule);
     border-radius: 4px;
     padding: 8px 12px;
     font-size: 0.8rem;
@@ -156,7 +159,7 @@ code {
 }
 
 .tip-time {
-    color: #a8adb5;
+    color: var(--tv-muted);
     margin-bottom: 5px;
     font-variant-numeric: tabular-nums;
 }
@@ -169,13 +172,13 @@ code {
 }
 
 .tip-label {
-    color: #d4d4d4;
+    color: var(--tv-ink);
 }
 
 .tip-val {
     margin-left: auto;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--tv-ink);
     font-variant-numeric: tabular-nums;
 }
 
@@ -186,7 +189,7 @@ code {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #8a8f98;
+    color: var(--tv-muted);
     font-size: 0.85rem;
 }
 
@@ -196,11 +199,11 @@ code {
     height: 10px;
     border-radius: 5px;
     overflow: hidden;
-    background: #1d2c43;
+    background: var(--tv-rule);
 }
 
 .batch-seg + .batch-seg {
-    border-left: 1px solid #14263A;
+    border-left: 1px solid var(--tv-surface);
 }
 
 .batch-legend-row {
@@ -211,20 +214,20 @@ code {
 }
 
 .batch-legend-label {
-    color: #d4d4d4;
+    color: var(--tv-ink);
 }
 
 .batch-legend-count {
     margin-left: auto;
     font-weight: 600;
-    color: #e8e8e8;
+    color: var(--tv-ink);
     font-variant-numeric: tabular-nums;
 }
 
 .batch-legend-meters {
     width: 76px;
     text-align: right;
-    color: #a8adb5;
+    color: var(--tv-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -241,12 +244,12 @@ code {
 }
 
 .batch-list::-webkit-scrollbar-thumb {
-    background: #31445e;
+    background: var(--tv-rule);
     border-radius: 3px;
 }
 
 .batch-list::-webkit-scrollbar-thumb:hover {
-    background: #46617f;
+    background: var(--tv-muted);
 }
 
 .batch-list::-webkit-scrollbar-track {
@@ -257,7 +260,7 @@ code {
     display: flex;
     align-items: center;
     padding: 5px 0;
-    border-bottom: 1px solid #1d2c43;
+    border-bottom: 1px solid var(--tv-rule);
 }
 
 .batch-row:last-child {
@@ -271,7 +274,7 @@ code {
 
 .batch-row-name {
     font-size: 0.875rem;
-    color: #e8e8e8;
+    color: var(--tv-ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -279,7 +282,7 @@ code {
 
 .batch-row-sub {
     font-size: 0.75rem;
-    color: #a8adb5;
+    color: var(--tv-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -287,7 +290,7 @@ code {
 
 .batch-row-count {
     font-size: 0.875rem;
-    color: #d4d4d4;
+    color: var(--tv-ink);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     padding-left: 10px;
@@ -310,7 +313,7 @@ code {
     display: inline-flex;
     align-items: center;
     font-size: 0.8rem;
-    color: #d4d4d4;
+    color: var(--tv-ink);
 }
 
 /* ---------- Top app bar: sim server host stats (CPU / Memory) ---------- */
@@ -324,8 +327,8 @@ code {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--tv-soft);
+    border: 1px solid var(--tv-rule);
     border-radius: 6px;
     padding: 3px 9px;
     white-space: nowrap;
@@ -333,19 +336,19 @@ code {
 
 .host-stat-label {
     font-size: 0.75rem;
-    color: #8a8f98;
+    color: var(--tv-muted);
 }
 
 .host-stat-value {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #d4d4d4;
+    color: var(--tv-ink);
     font-variant-numeric: tabular-nums;
 }
 
 .host-stat-sub {
     font-size: 0.75rem;
-    color: #8a8f98;
+    color: var(--tv-muted);
     font-variant-numeric: tabular-nums;
 }
 
@@ -367,7 +370,7 @@ code {
 
 .unit {
     font-size: 0.6em;
-    color: #8a8f98;
+    color: var(--tv-muted);
 }
 
 /* App-bar hamburger: no hover/ripple highlight (the circular overlay looked jarring). */
@@ -390,8 +393,8 @@ code {
 }
 
 .log-view {
-    background: #0c1b2a;
-    border: 1px solid #1d2c43;
+    background: var(--tv-surface);
+    border: 1px solid var(--tv-rule);
     border-radius: 4px;
     height: 62vh;
     overflow-y: auto;
@@ -402,7 +405,7 @@ code {
 }
 
 .log-empty {
-    color: #8a8f98;
+    color: var(--tv-muted);
     padding: 16px;
     text-align: center;
 }
@@ -415,11 +418,11 @@ code {
 }
 
 .log-line:hover {
-    background: #081220;
+    background: var(--tv-bg);
 }
 
 .log-ts {
-    color: #6b7178;
+    color: var(--tv-muted);
     margin-right: 8px;
 }
 
@@ -431,35 +434,35 @@ code {
 }
 
 .log-src {
-    color: #569cd6;
+    color: var(--tv-brand);
     margin-right: 8px;
 }
 
 .log-msg {
-    color: #d4d4d4;
+    color: var(--tv-ink);
 }
 
 .log-info .log-lvl {
-    color: #22D3EE;
+    color: var(--tv-brand);
 }
 
 .log-warn .log-lvl,
 .log-warn .log-msg {
-    color: #e0a458;
+    color: var(--tv-warn);
 }
 
 .log-error .log-lvl,
 .log-error .log-msg,
 .log-exc {
-    color: #f48771;
+    color: var(--tv-error);
 }
 
 .log-debug .log-lvl {
-    color: #8a8f98;
+    color: var(--tv-muted);
 }
 
 .log-debug .log-msg {
-    color: #9aa0a6;
+    color: var(--tv-muted);
 }
 
 .log-exc {
@@ -468,19 +471,7 @@ code {
     opacity: 0.9;
 }
 
-/* ---------- Login (LoginLayout, non-Mud) ----------
-   Hand-written because this page renders before MudBlazor's theme is live. Colours are copied
-   from the MudTheme in MainLayout (primary #22D3EE on #081220 / #14263A) so the login and the
-   app read as one product. */
-
-#matrix-rain {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    background: #081220;
-}
+/* ---------- Login (LoginLayout, non-Mud) ---------- */
 
 .login-page {
     position: relative;
@@ -497,11 +488,10 @@ code {
     max-width: 340px;
     padding: 36px 32px 28px;
     text-align: center;
-    background: rgba(20, 38, 58, 0.94);
-    border: 1px solid #2b4153;
+    background: var(--tv-surface);
+    border: 1px solid var(--tv-rule);
     border-radius: 10px;
-    /* Depth against the animation, plus the faintest cyan edge to tie the card to the rain. */
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 211, 238, 0.08);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--tv-focus);
     backdrop-filter: blur(3px);
 }
 
@@ -515,7 +505,7 @@ code {
 .login-mark {
     font-family: "IBM Plex Mono", Consolas, monospace;
     font-size: 1.5rem;
-    color: #22D3EE;
+    color: var(--tv-brand);
     opacity: 0.85;
     /* Terminal caret: the simulator is a tool, and this is cheaper than a logo. */
     animation: maya-caret 1.2s steps(1) infinite;
@@ -525,22 +515,20 @@ code {
     50% { opacity: 0.2; }
 }
 
-/* Same cyan as the appbar wordmark after login (Color.Primary #22D3EE, weight 700), so the
-   brand does not change colour the moment you sign in. */
 .login-box h1 {
     margin: 0;
     font-size: 2.1rem;
     letter-spacing: 0.18em;
     font-weight: 700;
-    color: #22D3EE;
-    text-shadow: 0 0 22px rgba(34, 211, 238, 0.45);
+    color: var(--tv-brand);
+    text-shadow: 0 0 22px var(--tv-focus);
 }
 
 .brand-sub {
     margin: 6px 0 26px;
     font-size: 0.8rem;
     letter-spacing: 0.08em;
-    color: #8a8f98;
+    color: var(--tv-muted);
 }
 
 .login-form {
@@ -552,9 +540,9 @@ code {
 .login-box input[type="password"] {
     width: 100%;
     box-sizing: border-box;
-    background: #081220;
-    color: #d4d4d4;
-    border: 1px solid #405675;
+    background: var(--tv-bg);
+    color: var(--tv-ink);
+    border: 1px solid var(--tv-rule);
     border-radius: 6px;
     padding: 11px 13px;
     font-size: 0.95rem;
@@ -562,20 +550,20 @@ code {
 }
 
 .login-box input[type="password"]::placeholder {
-    color: #6b7078;
+    color: var(--tv-muted);
 }
 
 .login-box input[type="password"]:focus {
     outline: none;
-    border-color: #22D3EE;
-    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    border-color: var(--tv-brand);
+    box-shadow: 0 0 0 3px var(--tv-focus);
 }
 
 .login-box button[type="submit"] {
     width: 100%;
     padding: 11px 13px;
-    background: #22D3EE;
-    color: #081220;
+    background: var(--tv-brand);
+    color: var(--tv-bg);
     border: none;
     border-radius: 6px;
     font-size: 0.9rem;
@@ -599,7 +587,7 @@ code {
     margin: 2px 0 0;
     min-height: 1.1em;
     font-size: 0.8rem;
-    color: #f48771;
+    color: var(--tv-error);
     visibility: hidden;
 }
 
@@ -648,7 +636,7 @@ code {
 }
 
 .batch-table tbody tr.batch-row:hover > td {
-    background: rgba(255, 255, 255, 0.035);
+    background: var(--tv-soft);
 }
 
 /* State accent: a 3px left edge plus a tint just strong enough to group the row at a glance.
@@ -660,37 +648,37 @@ code {
 
 .batch-row.is-running > td:first-child,
 .batch-detail-row.is-running > td:first-child {
-    border-left-color: rgba(34, 211, 238, 0.65);
+    border-left-color: var(--tv-brand);
 }
 
 .batch-row.is-stopped > td:first-child,
 .batch-detail-row.is-stopped > td:first-child {
-    border-left-color: rgba(244, 135, 113, 0.55);
+    border-left-color: var(--tv-error);
 }
 
 .batch-row.is-idle > td:first-child,
 .batch-detail-row.is-idle > td:first-child {
-    border-left-color: rgba(138, 143, 152, 0.45);
+    border-left-color: var(--tv-muted);
 }
 
 .batch-row.is-running > td {
-    background: rgba(34, 211, 238, 0.028);
+    background: var(--tv-soft);
 }
 
 .batch-row.is-stopped > td {
-    background: rgba(244, 135, 113, 0.028);
+    background: var(--tv-error-soft);
 }
 
 /* Open row and its panel read as one block: same tint, no rule between them, and the panel is part
    of the same hit target — clicking anywhere in it closes the batch again. Two different greys with
    a border across the middle made the panel look like a separate table. */
 .batch-row.is-expanded > td {
-    background: rgba(255, 255, 255, 0.045);
+    background: var(--tv-soft);
     border-bottom-color: transparent;
 }
 
 .batch-detail-row > td {
-    background: rgba(255, 255, 255, 0.045);
+    background: var(--tv-soft);
     border-top: 0;
 }
 
@@ -726,7 +714,7 @@ code {
 .batch-detail-label {
     display: block;
     font-size: 0.75rem;
-    color: #a8adb5;
+    color: var(--tv-muted);
     margin-bottom: 3px;
 }
 
@@ -768,3 +756,22 @@ code {
 .nic-badge-mqtt4gimg, .nic-badge-mqttimg { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3); }
 .nic-badge-mqttwirepas, .nic-badge-wirepas { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
 .nic-badge-mqttkmesh, .nic-badge-kmesh { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+
+/* Badges include their protocol names; colour is only a supporting cue. */
+.nic-badge { color: var(--tv-ink); background: var(--tv-soft); border-color: var(--tv-rule); }
+
+:focus-visible { outline: 2px solid var(--tv-brand); outline-offset: 2px; }
+.login-theme-toggle { position: absolute; top: 16px; right: 16px; color: var(--tv-brand); background: var(--tv-surface); border: 1px solid var(--tv-rule); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.login-theme-toggle svg { display: block; width: 20px; height: 20px; }
+.login-theme-toggle .theme-sun, [data-theme="dark"] .login-theme-toggle .theme-moon { display: none; }
+[data-theme="dark"] .login-theme-toggle .theme-sun { display: block; }
+.login-box { box-shadow: 0 2px 8px #0000000f; }
+.login-box h1 { text-shadow: none; }
+.login-mark { animation: none; }
+.login-box button[type="submit"] { background: #1773be; color: #fff; }
+@media (max-width: 600px) {
+    .login-page { padding: 72px 16px 24px; }
+    .log-search { min-width: 0; max-width: 100%; }
+    .chart-layout { grid-template-columns: 34px minmax(0, 1fr) 34px; column-gap: 4px; }
+    .batch-detail-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+}

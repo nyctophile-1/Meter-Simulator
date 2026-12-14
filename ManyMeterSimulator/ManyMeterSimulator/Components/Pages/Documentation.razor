@@ -21,7 +21,7 @@
         height: calc(100vh - 140px);
         overflow-y: auto;
         padding-right: 1.5rem;
-        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        border-right: 1px solid var(--tv-rule);
     }
     
     .docs-content {
@@ -44,7 +44,7 @@
         font-weight: 800;
         letter-spacing: -0.025em;
         margin-bottom: 1.25rem;
-        background: linear-gradient(135deg, var(--mud-palette-primary) 0%, #2DD4BF 100%);
+        background: linear-gradient(135deg, var(--mud-palette-primary) 0%, var(--tv-chart-secondary) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -58,7 +58,7 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-bottom: 1px solid var(--tv-rule);
         padding-bottom: 0.5rem;
     }
 
@@ -80,7 +80,7 @@
     .code-block-container {
         position: relative;
         background: rgba(10, 10, 15, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--tv-rule);
         border-radius: 8px;
         padding: 1.25rem;
         margin: 1.5rem 0;
@@ -118,7 +118,7 @@
     }
     
     .docs-nav-link:hover {
-        background: rgba(255, 255, 255, 0.03);
+        background: var(--tv-soft);
         color: var(--mud-palette-text-primary);
         padding-left: 1.15rem;
     }
@@ -137,16 +137,16 @@
         grid-template-columns: 1fr 120px 1fr;
         align-items: center;
         gap: 1rem;
-        background: rgba(255, 255, 255, 0.01);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--tv-surface);
+        border: 1px solid var(--tv-rule);
         border-radius: 8px;
         padding: 1.5rem;
         margin: 1.5rem 0;
     }
 
     .arch-node {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: var(--tv-surface);
+        border: 1px solid var(--tv-rule);
         border-radius: 6px;
         padding: 1rem;
         text-align: center;
@@ -178,20 +178,20 @@
     .nic-badge-kmesh { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
 
     .graph-card {
-        background: rgba(15, 15, 25, 0.5);
-        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--tv-surface);
+        border: 1px solid var(--tv-rule);
         border-radius: 12px;
         padding: 1.5rem;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
 
     .graph-axis {
-        stroke: rgba(255, 255, 255, 0.2);
+        stroke: var(--tv-muted);
         stroke-width: 1.5px;
     }
 
     .graph-grid {
-        stroke: rgba(255, 255, 255, 0.06);
+        stroke: var(--tv-rule);
         stroke-width: 1px;
         stroke-dasharray: 4,4;
     }
@@ -228,7 +228,7 @@
             Quick Start Guide
         </button>
 
-        <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 1rem 0; flex-shrink: 0;"></div>
+        <div style="height: 1px; background: var(--tv-rule); margin: 1rem 0; flex-shrink: 0;"></div>
         
         <MudText Typo="Typo.subtitle2" Class="mud-text-secondary px-3 mb-2 font-weight-bold" Style="text-transform:uppercase; letter-spacing: 0.06em; font-size: 0.725rem;">Core Configuration</MudText>
         <button class="docs-nav-link @(ActiveSection == "xml-specs" ? "active" : "")" @onclick='() => SetSection("xml-specs")'>
@@ -244,7 +244,7 @@
             Simulated Network Failures
         </button>
         
-        <div style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 1rem 0; flex-shrink: 0;"></div>
+        <div style="height: 1px; background: var(--tv-rule); margin: 1rem 0; flex-shrink: 0;"></div>
         
         <MudText Typo="Typo.subtitle2" Class="mud-text-secondary px-3 mb-2 font-weight-bold" Style="text-transform:uppercase; letter-spacing: 0.06em; font-size: 0.725rem;">System Reference</MudText>
         <button class="docs-nav-link @(ActiveSection == "performance" ? "active" : "")" @onclick='() => SetSection("performance")'>
@@ -286,7 +286,7 @@
                 <div class="mt-4">
                     <MudGrid Spacing="3">
                         <MudItem xs="12" sm="6">
-                            <MudCard Elevation="1" Style="height: 100%; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05);">
+                            <MudCard Elevation="1" Style="height: 100%; background: var(--tv-surface); border: 1px solid var(--tv-rule);">
                                 <MudCardContent>
                                     <div class="d-flex align-center gap-2 mb-2">
                                         <MudIcon Icon="@Icons.Material.Filled.Speed" Color="Color.Primary" />
@@ -299,7 +299,7 @@
                             </MudCard>
                         </MudItem>
                         <MudItem xs="12" sm="6">
-                            <MudCard Elevation="1" Style="height: 100%; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05);">
+                            <MudCard Elevation="1" Style="height: 100%; background: var(--tv-surface); border: 1px solid var(--tv-rule);">
                                 <MudCardContent>
                                     <div class="d-flex align-center gap-2 mb-2">
                                         <MudIcon Icon="@Icons.Material.Filled.Layers" Color="Color.Primary" />
@@ -312,7 +312,7 @@
                             </MudCard>
                         </MudItem>
                         <MudItem xs="12" sm="6">
-                            <MudCard Elevation="1" Style="height: 100%; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05);">
+                            <MudCard Elevation="1" Style="height: 100%; background: var(--tv-surface); border: 1px solid var(--tv-rule);">
                                 <MudCardContent>
                                     <div class="d-flex align-center gap-2 mb-2">
                                         <MudIcon Icon="@Icons.Material.Filled.Code" Color="Color.Primary" />
@@ -325,7 +325,7 @@
                             </MudCard>
                         </MudItem>
                         <MudItem xs="12" sm="6">
-                            <MudCard Elevation="1" Style="height: 100%; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05);">
+                            <MudCard Elevation="1" Style="height: 100%; background: var(--tv-surface); border: 1px solid var(--tv-rule);">
                                 <MudCardContent>
                                     <div class="d-flex align-center gap-2 mb-2">
                                         <MudIcon Icon="@Icons.Material.Filled.Shuffle" Color="Color.Primary" />
@@ -378,7 +378,7 @@
 
                 <h2 class="doc-title-h2">Step 5: Start & Monitor</h2>
                 <p class="doc-text">
-                    Find the newly provisioned batch under the <b>Configured Batches</b> table. Click the <b style="color: #10b981;">Start</b> button. Go to the <b>Dashboard</b> or <b>Live Logs</b> to observe communication packet streams and connection activity.
+                    Find the newly provisioned batch under the <b>Configured Batches</b> table. Click the <b style="color: var(--tv-chart-secondary);">Start</b> button. Go to the <b>Dashboard</b> or <b>Live Logs</b> to observe communication packet streams and connection activity.
                 </p>
             </div>
         }
@@ -479,34 +479,34 @@
                 <div class="my-4">
                     <table style="width: 100%; border-collapse: collapse; color: var(--mud-palette-text-secondary); text-align: left; font-size: 0.95rem;">
                         <thead>
-                            <tr style="border-bottom: 2px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem;">
+                            <tr style="border-bottom: 2px solid var(--tv-rule); padding-bottom: 0.5rem;">
                                 <th style="padding: 0.75rem 0.5rem;">NIC Type</th>
                                 <th style="padding: 0.75rem 0.5rem;">Protocol Layer</th>
                                 <th style="padding: 0.75rem 0.5rem;">Default Port / Topic</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <tr style="border-bottom: 1px solid var(--tv-rule);">
                                 <td style="padding: 0.75rem 0.5rem;"><span class="nic-badge nic-badge-tcp">TCP</span></td>
                                 <td style="padding: 0.75rem 0.5rem;">Direct TCP/IP (IPv6)</td>
                                 <td style="padding: 0.75rem 0.5rem;">Port 4059</td>
                             </tr>
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <tr style="border-bottom: 1px solid var(--tv-rule);">
                                 <td style="padding: 0.75rem 0.5rem;"><span class="nic-badge nic-badge-mqtt">4G MQTT</span></td>
                                 <td style="padding: 0.75rem 0.5rem;">MQTT Broker Link</td>
                                 <td style="padding: 0.75rem 0.5rem;">PollRequest/{nodeId}</td>
                             </tr>
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <tr style="border-bottom: 1px solid var(--tv-rule);">
                                 <td style="padding: 0.75rem 0.5rem;"><span class="nic-badge nic-badge-mqttimg">4G IMG MQTT</span></td>
                                 <td style="padding: 0.75rem 0.5rem;">MQTT Broker Link (IMG)</td>
                                 <td style="padding: 0.75rem 0.5rem;">PollRequest/{nodeId}</td>
                             </tr>
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <tr style="border-bottom: 1px solid var(--tv-rule);">
                                 <td style="padding: 0.75rem 0.5rem;"><span class="nic-badge nic-badge-wirepas">Wirepas</span></td>
                                 <td style="padding: 0.75rem 0.5rem;">Protobuf over MQTT</td>
                                 <td style="padding: 0.75rem 0.5rem;">gw-request/send_data/#</td>
                             </tr>
-                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <tr style="border-bottom: 1px solid var(--tv-rule);">
                                 <td style="padding: 0.75rem 0.5rem;"><span class="nic-badge nic-badge-kmesh">Kimbal Mesh</span></td>
                                 <td style="padding: 0.75rem 0.5rem;">Protobuf / Kimbal Mesh</td>
                                 <td style="padding: 0.75rem 0.5rem;">gateway/pull/request/meter/+</td>
@@ -536,21 +536,21 @@
                 <div class="mt-4">
                     <MudGrid Spacing="3">
                         <MudItem xs="12" sm="4">
-                            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.25rem; border-radius: 8px; text-align: center; height: 100%;">
+                            <div style="background: var(--tv-surface); border: 1px solid var(--tv-rule); padding: 1.25rem; border-radius: 8px; text-align: center; height: 100%;">
                                 <MudIcon Icon="@Icons.Material.Filled.HourglassEmpty" Color="Color.Warning" Size="Size.Large" />
                                 <MudText Typo="Typo.subtitle1" Class="font-weight-bold mt-2">Response Delay</MudText>
                                 <MudText Typo="Typo.body2" Class="mud-text-secondary mt-1">Simulate ping/round-trip delay by introducing a custom delay (in milliseconds) before replying.</MudText>
                             </div>
                         </MudItem>
                         <MudItem xs="12" sm="4">
-                            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.25rem; border-radius: 8px; text-align: center; height: 100%;">
+                            <div style="background: var(--tv-surface); border: 1px solid var(--tv-rule); padding: 1.25rem; border-radius: 8px; text-align: center; height: 100%;">
                                 <MudIcon Icon="@Icons.Material.Filled.WifiOff" Color="Color.Error" Size="Size.Large" />
                                 <MudText Typo="Typo.subtitle1" Class="font-weight-bold mt-2">Packet Drop Rate</MudText>
                                 <MudText Typo="Typo.body2" Class="mud-text-secondary mt-1">Specify a drop rate percentage. Packets are dropped randomly, forcing HES transport retries.</MudText>
                             </div>
                         </MudItem>
                         <MudItem xs="12" sm="4">
-                            <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.25rem; border-radius: 8px; text-align: center; height: 100%;">
+                            <div style="background: var(--tv-surface); border: 1px solid var(--tv-rule); padding: 1.25rem; border-radius: 8px; text-align: center; height: 100%;">
                                 <MudIcon Icon="@Icons.Material.Filled.TrendingDown" Color="Color.Error" Size="Size.Large" />
                                 <MudText Typo="Typo.subtitle1" Class="font-weight-bold mt-2">Connection Flapping</MudText>
                                 <MudText Typo="Typo.body2" Class="mud-text-secondary mt-1">Simulate network degradation where connections flap on and off randomly.</MudText>
@@ -595,17 +595,17 @@
                         <line x1="50" y1="20" x2="50" y2="170" class="graph-axis" />
                         
                         <!-- Y-axis labels -->
-                        <text x="40" y="25" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">2.0 GB</text>
-                        <text x="40" y="75" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">1.0 GB</text>
-                        <text x="40" y="125" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">500 MB</text>
-                        <text x="40" y="175" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">0</text>
+                        <text x="40" y="25" text-anchor="end" fill="var(--tv-muted)" font-size="10">2.0 GB</text>
+                        <text x="40" y="75" text-anchor="end" fill="var(--tv-muted)" font-size="10">1.0 GB</text>
+                        <text x="40" y="125" text-anchor="end" fill="var(--tv-muted)" font-size="10">500 MB</text>
+                        <text x="40" y="175" text-anchor="end" fill="var(--tv-muted)" font-size="10">0</text>
                         
                         <!-- X-axis labels -->
-                        <text x="50" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">0</text>
-                        <text x="150" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">250k</text>
-                        <text x="250" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">500k</text>
-                        <text x="350" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">750k</text>
-                        <text x="450" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">1M+</text>
+                        <text x="50" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">0</text>
+                        <text x="150" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">250k</text>
+                        <text x="250" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">500k</text>
+                        <text x="350" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">750k</text>
+                        <text x="450" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">1M+</text>
                         
                         <!-- Graph Line -->
                         <path d="M 50 170 L 450 20" class="graph-line-primary graph-glow" />
@@ -639,17 +639,17 @@
                         <line x1="50" y1="20" x2="50" y2="170" class="graph-axis" />
                         
                         <!-- Y-axis labels -->
-                        <text x="40" y="25" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">100%</text>
-                        <text x="40" y="75" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">50%</text>
-                        <text x="40" y="125" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">25%</text>
-                        <text x="40" y="175" text-anchor="end" fill="rgba(255,255,255,0.6)" font-size="10">0%</text>
+                        <text x="40" y="25" text-anchor="end" fill="var(--tv-muted)" font-size="10">100%</text>
+                        <text x="40" y="75" text-anchor="end" fill="var(--tv-muted)" font-size="10">50%</text>
+                        <text x="40" y="125" text-anchor="end" fill="var(--tv-muted)" font-size="10">25%</text>
+                        <text x="40" y="175" text-anchor="end" fill="var(--tv-muted)" font-size="10">0%</text>
                         
                         <!-- X-axis labels -->
-                        <text x="50" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">0 tps</text>
-                        <text x="150" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">1.2k</text>
-                        <text x="250" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">2.5k</text>
-                        <text x="350" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">3.7k</text>
-                        <text x="450" y="190" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">5.0k+</text>
+                        <text x="50" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">0 tps</text>
+                        <text x="150" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">1.2k</text>
+                        <text x="250" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">2.5k</text>
+                        <text x="350" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">3.7k</text>
+                        <text x="450" y="190" text-anchor="middle" fill="var(--tv-muted)" font-size="10">5.0k+</text>
                         
                         <!-- Graph Line -->
                         <path d="M 50 170 Q 250 140 450 30" class="graph-line-secondary graph-glow" />
