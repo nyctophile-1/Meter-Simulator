@@ -156,6 +156,21 @@ public sealed class BalancedFleetTests
     }
 
     [Fact]
+    public void RunWavesLeavesSkippedCellsStopped()
+    {
+        using var provider = Services();
+        var registry = provider.GetRequiredService<MeterRegistry>();
+        FleetCommandLine.Create(provider, StagingSpec(), reset: true, TextWriter.Null);
+
+        Assert.Equal(0, FleetCommandLine.Run(provider, ["fleet", "run-waves", "2", "--skip", "tcp", "--skip", "RF D3"], TextWriter.Null));
+
+        var running = registry.Batches.Where(b => b.Status == BatchStatus.Running).ToArray();
+        Assert.Equal(22, running.Length);
+        Assert.DoesNotContain(running, b => b.Name.Contains("TCP") || b.Name.EndsWith("RF D3"));
+        Assert.Contains(running, b => b.Name == "W02 RF D2");
+    }
+
+    [Fact]
     public void CtTemplateRegistersAsCategoryD3WithItsRatios()
     {
         var factory = new HesRegistrationDefinitionFactory(Templates(), Options.Create(new BrainOptions()), Options.Create(new TcpOptions()));

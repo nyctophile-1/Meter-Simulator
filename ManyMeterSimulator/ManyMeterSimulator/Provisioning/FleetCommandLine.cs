@@ -14,7 +14,8 @@ namespace ManyMeterSimulator.Provisioning;
 /// <item><c>fleet plan &lt;spec.json&gt;</c> prints the wave × cell table and changes nothing.</item>
 /// <item><c>fleet create &lt;spec.json&gt; [--reset]</c> creates the batches, all stopped.
 /// Existing batches are refused unless <c>--reset</c> clears them first.</item>
-/// <item><c>fleet run-waves &lt;n&gt;</c> marks waves 1..n running and every later wave stopped.</item>
+/// <item><c>fleet run-waves &lt;n&gt; [--skip &lt;label prefix&gt;]…</c> marks waves 1..n running and
+/// every later wave stopped. Cells whose label starts with a skipped prefix stay stopped.</item>
 /// <item><c>fleet export-registration &lt;dir&gt;</c> writes the HES registration files for every
 /// fleet batch.</item>
 /// </list>
@@ -50,13 +51,13 @@ public static class FleetCommandLine
                     return Create(services, ReadSpec(argument), args.Contains("--reset", StringComparer.OrdinalIgnoreCase), output);
 
                 case "run-waves":
-                    return RunWaves(services.GetRequiredService<MeterRegistry>(), ParseWave(argument), output);
+                    return RunWaves(services.GetRequiredService<MeterRegistry>(), ParseWave(argument), output, OptionValues(args, "--skip"));
 
                 case "export-registration":
                     return ExportRegistration(services, argument, output);
 
                 default:
-                    output.WriteLine("Usage: fleet plan|create <spec.json> [--reset] | run-waves <n> | export-registration <dir>");
+                    output.WriteLine("Usage: fleet plan|create <spec.json> [--reset] | run-waves <n> [--skip <label prefix>]... | export-registration <dir>");
                     return 2;
             }
         }
@@ -133,10 +134,12 @@ public static class FleetCommandLine
         return 0;
     }
 
-    public static int RunWaves(MeterRegistry registry, int lastWave, TextWriter output)
+    public static int RunWaves(MeterRegistry registry, int lastWave, TextWriter output, IReadOnlyList<string>? skipLabels = null)
     {
+        skipLabels ??= [];
         long running = 0;
         int batches = 0;
+        int skipped = 0;
 
         foreach (MeterBatch batch in registry.Batches)
         {
@@ -145,7 +148,15 @@ public static class FleetCommandLine
                 continue;
             }
 
-            bool run = wave <= lastWave;
+            string label = batch.Name[4..];
+            bool skip = skipLabels.Any(prefix => label.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
+            bool run = wave <= lastWave && !skip;
+
+            if (wave <= lastWave && skip)
+            {
+                skipped++;
+            }
+
             bool changed = run ? registry.TryStart(batch.Id) : registry.TryStop(batch.Id);
 
             if (!changed)
@@ -160,8 +171,23 @@ public static class FleetCommandLine
             }
         }
 
-        output.WriteLine($"Waves 1..{lastWave}: {batches} batches, {running} meters marked running; later waves stopped.");
+        output.WriteLine($"Waves 1..{lastWave}: {batches} batches, {running} meters marked running; {skipped} skipped batches and later waves stopped.");
         return 0;
+    }
+
+    private static string[] OptionValues(string[] args, string option)
+    {
+        var values = new List<string>();
+
+        for (int i = 0; i < args.Length - 1; i++)
+        {
+            if (string.Equals(args[i], option, StringComparison.OrdinalIgnoreCase))
+            {
+                values.Add(args[i + 1]);
+            }
+        }
+
+        return [.. values];
     }
 
     public static int ExportRegistration(IServiceProvider services, string directory, TextWriter output)

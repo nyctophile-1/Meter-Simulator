@@ -9,7 +9,7 @@
     { "label": "TCP D3",   "nicType": "Tcp4G",       "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 111 },
     { "label": "RF D1",    "nicType": "MqttWirepas", "templateName": "SA1231166HP_values.xml", "hesTemplateId": 93 },
     { "label": "RF D2",    "nicType": "MqttWirepas", "templateName": "Template-31-D2.xml",     "hesTemplateId": 51 },
-    { "label": "RF D3",    "nicType": "MqttWirepas", "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 27 },
+    { "label": "RF D3",    "nicType": "MqttWirepas", "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 145 },
     { "label": "4G D1",    "nicType": "Mqtt4G",      "templateName": "SA1231166HP_values.xml", "hesTemplateId": 38 },
     { "label": "4G D2",    "nicType": "Mqtt4G",      "templateName": "Template-31-D2.xml",     "hesTemplateId": 38 },
     { "label": "4G D3",    "nicType": "Mqtt4G",      "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 38 },

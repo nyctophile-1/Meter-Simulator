@@ -25,7 +25,12 @@ sudo systemctl start maya-sim
 - `create` refuses existing batches unless `--reset` is given. `--reset` also rewinds the index
   allocation to 1.
 - `run-waves <n>` marks waves 1..n running and later waves stopped; batches without a wave name
-  are left alone. The service loads running batches when it starts.
+  are left alone. The service loads running batches when it starts. `--skip <label prefix>`
+  (repeatable) keeps matching cells stopped, e.g. `--skip TCP` while the host has no IPv6 path.
+- RF cells push custom (non-DLMS) payloads, so each RF HES template needs
+  `CustomPush:MeterCategories:<id>` and `CustomPull:MeterCategories:<id>` (1P, 3P or CT) plus the
+  `EventIds` maps in the server's settings. The staging spec uses 93 (1P), 51 (3P) and 145 (CT):
+  all three have the 12-byte push header and profile header 3 that the encoder needs.
 - `export-registration` writes `nameplate.csv`, `metersecurity.csv` and `latestrouting.csv`
   (PostgreSQL CSV with a header, owner-only) with the same values as the in-app HES registration.
   Load them with `\copy kimbaldb_dbo.<table> (<header columns>) FROM '<file>' (FORMAT csv, HEADER true)`
