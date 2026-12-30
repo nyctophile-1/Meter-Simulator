@@ -24,6 +24,10 @@ public sealed class MqttRoutingServiceTests
         var item = Assert.Single(f.Publisher.Messages);
         Assert.Equal(NicTopics.FakeRouting(batch, batch.StartIndex), item.Message.Topic);
         Assert.Empty(item.Message.Payload);
+        Assert.False(Assert.Single(f.Publisher.Pools).Disposed);
+
+        await sender.DisposeAsync();
+
         Assert.True(Assert.Single(f.Publisher.Pools).Disposed);
     }
 

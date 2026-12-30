@@ -8,8 +8,12 @@ using ManyMeterSimulator.Provisioning;
 namespace ManyMeterSimulator.Brain;
 
 public sealed class BatchTrafficSender(PushCoordinator push, NetworkRegistry network,
-    IMqttRoutingPublisher routing) : IBatchTrafficSender
+    IMqttRoutingPublisher routing) : IBatchTrafficSender, IAsyncDisposable
 {
+    private readonly SharedMqttPushPools _routingPools = new();
+
+    public ValueTask DisposeAsync() => _routingPools.DisposeAsync();
+
     public int BlockCapturePeriodSeconds(MeterBatch batch) => push.BlockCapturePeriodSeconds(batch);
 
     public Task<IBatchTrafficSession> OpenAsync(MeterBatch batch, BatchTrafficKind kind, CancellationToken token)
@@ -30,7 +34,9 @@ public sealed class BatchTrafficSender(PushCoordinator push, NetworkRegistry net
             throw new InvalidOperationException("Routing needs an enabled broker in the batch's environment.");
         }
 
-        var pool = await routing.OpenPoolAsync(endpoint, token);
+        // One routing connection per broker, shared by every batch that sends routing packets.
+        var pool = await _routingPools.AcquireAsync($"routing|{endpoint.Key}", SharedMqttPushPools.VersionOf(endpoint),
+            ct => routing.OpenPoolAsync(endpoint, ct), token);
 
         return new BatchTrafficSession(async (index, ct) =>
         {
@@ -63,8 +69,15 @@ internal sealed class BatchTrafficSession(Func<long, CancellationToken, Task> se
 
 internal sealed class BatchTrafficSourceChangedException(string message) : InvalidOperationException(message);
 
-public sealed partial class PushCoordinator
+public sealed partial class PushCoordinator : IAsyncDisposable
 {
+    /// <summary>Publishing connections per broker binding, shared by all scheduled batch traffic.</summary>
+    private const int SharedTrafficPublishers = 8;
+
+    private readonly SharedMqttPushPools _sharedPools = new();
+
+    public ValueTask DisposeAsync() => _sharedPools.DisposeAsync();
+
     internal Task<IBatchTrafficSession> OpenBatchTrafficAsync(MeterBatch batch, BatchTrafficKind kind, CancellationToken token)
         => OpenBatchTrafficAsync(batch, kind, null, token);
 
@@ -106,8 +119,12 @@ public sealed partial class PushCoordinator
         }
         var mqtt = ResolveMqttSource(batch.Id, new MqttPushRequest { BatchIds = [batch.Id], PushSetupLogicalName = profile },
             scheduledBlockSlot: kind == BatchTrafficKind.BlockLoad ? captureSlot : null);
-        int publisherCount = batch.Count <= 100_000 ? 8 : 10;
-        var pool = await _mqtt.OpenPoolAsync(mqtt.Binding, publisherCount, 0, _options.PublishTimeoutSeconds, token);
+        // Every batch on this broker binding shares one pool, so a slot opens one set of connections.
+        BrokerEndpoint endpoint = _network.Broker(mqtt.Binding.BrokerKey)
+            ?? throw new InvalidOperationException($"Broker '{mqtt.Binding.BrokerKey}' is not in the registry.");
+
+        var pool = await _sharedPools.AcquireAsync($"traffic|{mqtt.Binding}", SharedMqttPushPools.VersionOf(endpoint),
+            ct => _mqtt.OpenPoolAsync(mqtt.Binding, SharedTrafficPublishers, 0, _options.PublishTimeoutSeconds, ct), token);
         return new BatchTrafficSession(async (index, ct) =>
         {
             ct.ThrowIfCancellationRequested();

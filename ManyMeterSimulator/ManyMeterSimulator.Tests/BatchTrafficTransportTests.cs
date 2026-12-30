@@ -108,6 +108,10 @@ public partial class MqttPushRunTests
         if (kind == BatchTrafficKind.BlockLoad)
             Assert.Equal(new byte[] { 14, 45, 0 }, Assert.IsType<byte[]>(fields[2])[5..8]);
         Assert.Equal(0, Assert.Single(f.Publisher.PoolSettings).Qos);
+        Assert.All(f.Publisher.Pools, p => Assert.False(p.Disposed));
+
+        await f.Push.DisposeAsync();
+
         Assert.All(f.Publisher.Pools, p => Assert.True(p.Disposed));
     }
 
@@ -118,6 +122,10 @@ public partial class MqttPushRunTests
         await using (var session = await f.Push.OpenBatchTrafficAsync(f.Batch, BatchTrafficKind.Daily, default))
             await session.SendAsync(f.Batch.StartIndex, default);
         Assert.Single(f.Publisher.Messages);
+        Assert.All(f.Publisher.Pools, p => Assert.False(p.Disposed));
+
+        await f.Push.DisposeAsync();
+
         Assert.All(f.Publisher.Pools, p => Assert.True(p.Disposed));
     }
 
@@ -130,21 +138,35 @@ public partial class MqttPushRunTests
             await session.SendAsync(f.Batch.StartIndex, default);
         Assert.Single(f.Publisher.Messages);
         Assert.Equal(0, Assert.Single(f.Publisher.PoolSettings).Qos);
+        Assert.All(f.Publisher.Pools, p => Assert.False(p.Disposed));
+
+        await f.Push.DisposeAsync();
+
         Assert.All(f.Publisher.Pools, p => Assert.True(p.Disposed));
     }
 
-    [Theory]
-    [InlineData(100_000, 8)]
-    [InlineData(100_001, 10)]
-    [InlineData(800_000, 10)]
-    public async Task ScheduledMqttPublisherCountFollowsBatchSize(int count, int publishers)
+    [Fact]
+    public async Task ScheduledMqttBatchesOnOneBrokerShareOnePool()
     {
         var f = new Fixture(1);
-        var batch = f.Batches.AddBatch("4G", "HP_Template_111.xml", count, NicType.Mqtt4G, null, "local");
-        f.Batches.TryStart(batch.Id);
-        await using (var session = await f.Push.OpenBatchTrafficAsync(batch, BatchTrafficKind.Instantaneous, default))
+        var first = f.Batches.AddBatch("4G a", "HP_Template_111.xml", 800_000, NicType.Mqtt4G, null, "local");
+        var second = f.Batches.AddBatch("4G b", "HP_Template_111.xml", 10, NicType.Mqtt4G, null, "local");
+        f.Batches.TryStart(first.Id);
+        f.Batches.TryStart(second.Id);
+
+        foreach (var batch in new[] { first, second })
+        {
+            await using var session = await f.Push.OpenBatchTrafficAsync(batch, BatchTrafficKind.Instantaneous, default);
             await session.SendAsync(batch.StartIndex, default);
-        Assert.Equal((publishers, 0), Assert.Single(f.Publisher.PoolSettings));
+        }
+
+        await using (var again = await f.Push.OpenBatchTrafficAsync(first, BatchTrafficKind.BlockLoad, DateTimeOffset.Parse("2026-09-25T09:15:00Z"), default))
+        {
+            await again.SendAsync(first.StartIndex, default);
+        }
+
+        Assert.Equal((8, 0), Assert.Single(f.Publisher.PoolSettings));
+        Assert.Equal(3, f.Publisher.Messages.Count);
     }
 
     [Fact]
