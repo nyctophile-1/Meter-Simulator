@@ -5,19 +5,19 @@
   "traffic": ["Routing", "Instantaneous", "BlockLoad", "Daily", "Events", "Esw", "Billing", "Rtc"],
   "cells": [
     { "label": "TCP D1",   "nicType": "Tcp4G",       "templateName": "SA1231166HP_values.xml", "hesTemplateId": 31 },
-    { "label": "TCP D2",   "nicType": "Tcp4G",       "templateName": "Template-31-D2.xml",     "hesTemplateId": 165 },
-    { "label": "TCP D3",   "nicType": "Tcp4G",       "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 111 },
+    { "label": "TCP D2",   "nicType": "Tcp4G",       "templateName": "Template-31-D2.xml",     "hesTemplateId": 31 },
+    { "label": "TCP D3",   "nicType": "Tcp4G",       "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 165 },
     { "label": "RF D1",    "nicType": "MqttWirepas", "templateName": "SA1231166HP_values.xml", "hesTemplateId": 93 },
     { "label": "RF D2",    "nicType": "MqttWirepas", "templateName": "Template-31-D2.xml",     "hesTemplateId": 51 },
     { "label": "RF D3",    "nicType": "MqttWirepas", "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 145 },
     { "label": "4G D1",    "nicType": "Mqtt4G",      "templateName": "SA1231166HP_values.xml", "hesTemplateId": 38 },
-    { "label": "4G D2",    "nicType": "Mqtt4G",      "templateName": "Template-31-D2.xml",     "hesTemplateId": 38 },
-    { "label": "4G D3",    "nicType": "Mqtt4G",      "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 38 },
+    { "label": "4G D2",    "nicType": "Mqtt4G",      "templateName": "Template-31-D2.xml",     "hesTemplateId": 88 },
+    { "label": "4G D3",    "nicType": "Mqtt4G",      "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 89 },
     { "label": "IMG D1",   "nicType": "Mqtt4GImg",   "templateName": "SA1231166HP_values.xml", "hesTemplateId": 89 },
     { "label": "IMG D2",   "nicType": "Mqtt4GImg",   "templateName": "Template-31-D2.xml",     "hesTemplateId": 88 },
-    { "label": "IMG D3",   "nicType": "Mqtt4GImg",   "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 88 },
+    { "label": "IMG D3",   "nicType": "Mqtt4GImg",   "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 89 },
     { "label": "KMesh D1", "nicType": "MqttKmesh",   "templateName": "SA1231166HP_values.xml", "hesTemplateId": 96 },
-    { "label": "KMesh D2", "nicType": "MqttKmesh",   "templateName": "Template-31-D2.xml",     "hesTemplateId": 96 },
+    { "label": "KMesh D2", "nicType": "MqttKmesh",   "templateName": "Template-31-D2.xml",     "hesTemplateId": 88 },
     { "label": "KMesh D3", "nicType": "MqttKmesh",   "templateName": "MAYA_CT_D3.xml",         "hesTemplateId": 96 }
   ]
 }

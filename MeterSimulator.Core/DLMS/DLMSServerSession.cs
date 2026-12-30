@@ -855,6 +855,9 @@ namespace MeterSimulator.DLMS
         /// <summary>OBIS of the Instantaneous push dispatch channel — no profile buffer backs it.</summary>
         public const string InstantDispatchLN = "0.0.25.9.0.255";
 
+        /// <summary>OBIS of the Instantaneous profile whose columns the Instantaneous push carries.</summary>
+        private const string InstantProfileLN = "1.0.94.91.0.255";
+
         /// <summary>
         /// Builds a push directly from this meter's own pull data when the template has no
         /// PushSetup object for the requested dispatch LN — the meter should be able to push
@@ -921,8 +924,9 @@ namespace MeterSimulator.DLMS
         }
 
         /// <summary>
-        /// Device ID, SelfLN, the ordinary "now" clock, then every scalar Register/Data this meter
-        /// exposes — mirrors the same fallback <c>MeterDataSnapshotReader</c> already uses to show an
+        /// Device ID, SelfLN, the ordinary "now" clock, then the Instantaneous profile columns, or every
+        /// scalar Register/Data this meter exposes when the template has no Instantaneous profile.
+        /// The latter mirrors the fallback <c>MeterDataSnapshotReader</c> uses to show an
         /// Instantaneous view when a template has no dedicated Instant PushSetup either.
         /// </summary>
         private GXDLMSPushSetup BuildEphemeralInstantPushSetup()
@@ -931,6 +935,30 @@ namespace MeterSimulator.DLMS
             AddDeviceIdAndSelfLN(push);
             push.PushObjectList.Add(new GXKeyValuePair<GXDLMSObject, GXDLMSCaptureObject>(
                 new GXDLMSClock("0.0.1.0.0.255"), new GXDLMSCaptureObject(2, 0)));
+
+            // A meter pushes its Instantaneous profile columns in profile order, which is the
+            // order HES push layouts index by. Column 0 is that profile's clock, covered above.
+            if (_objectsFromFile.FindByLN(ObjectType.ProfileGeneric, InstantProfileLN) is GXDLMSProfileGeneric profile
+                && profile.CaptureObjects.Count > 1)
+            {
+                for (int i = 1; i < profile.CaptureObjects.Count; i++)
+                {
+                    var (obj, capture) = (profile.CaptureObjects[i].Key, profile.CaptureObjects[i].Value);
+
+                    // Date values such as the billing date go out as octet strings, as a meter sends them.
+                    bool isDate = obj is GXDLMSRegister { Value: GXDateTime or DateTime } or GXDLMSData { Value: GXDateTime or DateTime };
+
+                    if (capture.AttributeIndex == 2 && isDate)
+                    {
+                        obj.SetDataType(2, DataType.OctetString);
+                    }
+
+                    push.PushObjectList.Add(new GXKeyValuePair<GXDLMSObject, GXDLMSCaptureObject>(obj, capture));
+                }
+
+                CoreLog.Debug($"[Push] {_meter.MeterNo}: built ephemeral Instantaneous push from {InstantProfileLN}");
+                return push;
+            }
 
             foreach (GXDLMSObject obj in _objectsFromFile
                 .Where(o => o is GXDLMSRegister or GXDLMSData)

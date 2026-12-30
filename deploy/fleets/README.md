@@ -31,6 +31,13 @@ sudo systemctl start maya-sim
   `CustomPush:MeterCategories:<id>` and `CustomPull:MeterCategories:<id>` (1P, 3P or CT) plus the
   `EventIds` maps in the server's settings. The staging spec uses 93 (1P), 51 (3P) and 145 (CT):
   all three have the 12-byte push header and profile header 3 that the encoder needs.
+- DLMS cells (TCP, 4G, IMG, KMesh) push the template's Instantaneous profile columns and its
+  Block Load columns. The HES reads them by position (serial number N is element N + 1), so each
+  cell's HES template must use the same column order:
+  - `Template-31-D2.xml` (3P): 35-column instant, 12-column block with kWh/kVAh export at 10/11.
+    It matches HES templates 31 and 88.
+  - `MAYA_CT_D3.xml` (CT): 44-column instant and a 16-column block with kvarh Q1..Q4 at 10..13.
+    It matches HES templates 89, 96 and 165.
 - `export-registration` writes `nameplate.csv`, `metersecurity.csv` and `latestrouting.csv`
   (PostgreSQL CSV with a header, owner-only) with the same values as the in-app HES registration.
   Load them with `\copy kimbaldb_dbo.<table> (<header columns>) FROM '<file>' (FORMAT csv, HEADER true)`
