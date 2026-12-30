@@ -34,6 +34,8 @@
              Link="Templates\D1_Master.xml" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\ManyMeterSimulator\Templates\Template-31-D2.xml"
              Link="Templates\Template-31-D2.xml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\ManyMeterSimulator\Templates\MAYA_CT_D3.xml"
+             Link="Templates\MAYA_CT_D3.xml" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\ManyMeterSimulator\Templates\SZ0000014HP_Only_Push.xml"
              Link="Templates\SZ0000014HP_Only_Push.xml" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

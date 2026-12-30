@@ -26,6 +26,11 @@ public sealed class HesRegistrationDatabase
 {
     private const int ChunkSize = 1000;
 
+    // Shared with HesRegistrationExport so a file export and a direct insert write the same columns.
+    public const string NameplateColumns = "guid,meterno,deviceid,manufacturer,firmwareversion,metertype,metercategory,rating,yearofmanufacture,ctratio,ptratio,createddate,nodeid,metertemplateid,ip,port,communicationmodule,blockcaptureperiod,installedon,originalinstalledon";
+    public const string SecurityColumns = "meterno,masterkey,globalkey,hlsussecret,hlsfwsecret,llsmrsecret,createddate";
+    public const string RoutingColumns = "createddate,nodeid,gatewayid,sinkid,linkscore,lastcommunicatedon,sourceendpoint,hopcount,iscommunicating";
+
     public async Task<RegistrationInspection> PreviewAsync(DatabaseConnection database, HesRegistrationDefinition definition, CancellationToken ct)
     {
         await using var connection = OpenConnection(database);
@@ -312,10 +317,8 @@ public sealed class HesRegistrationDatabase
 
     private static async Task Insert(NpgsqlConnection connection, HesRegistrationDefinition d, long[] indices, DateTime now, CancellationToken ct)
     {
-        await using (var copy = await connection.BeginBinaryImportAsync("""
-            COPY kimbaldb_dbo.nameplate (guid,meterno,deviceid,manufacturer,firmwareversion,metertype,metercategory,rating,yearofmanufacture,ctratio,ptratio,createddate,nodeid,metertemplateid,ip,port,communicationmodule,blockcaptureperiod,installedon,originalinstalledon)
-            FROM STDIN (FORMAT BINARY)
-            """, ct))
+        await using (var copy = await connection.BeginBinaryImportAsync(
+            $"COPY kimbaldb_dbo.nameplate ({NameplateColumns}) FROM STDIN (FORMAT BINARY)", ct))
         {
             foreach (long index in indices)
             {
@@ -337,7 +340,8 @@ public sealed class HesRegistrationDatabase
             }
             await copy.CompleteAsync(ct);
         }
-        await using (var copy = await connection.BeginBinaryImportAsync("COPY kimbaldb_dbo.metersecurity (meterno,masterkey,globalkey,hlsussecret,hlsfwsecret,llsmrsecret,createddate) FROM STDIN (FORMAT BINARY)", ct))
+        await using (var copy = await connection.BeginBinaryImportAsync(
+            $"COPY kimbaldb_dbo.metersecurity ({SecurityColumns}) FROM STDIN (FORMAT BINARY)", ct))
         {
             foreach (long index in indices)
             {
@@ -349,7 +353,8 @@ public sealed class HesRegistrationDatabase
             }
             await copy.CompleteAsync(ct);
         }
-        await using (var copy = await connection.BeginBinaryImportAsync("COPY kimbaldb_dbo.latestrouting (createddate,nodeid,gatewayid,sinkid,linkscore,lastcommunicatedon,sourceendpoint,hopcount,iscommunicating) FROM STDIN (FORMAT BINARY)", ct))
+        await using (var copy = await connection.BeginBinaryImportAsync(
+            $"COPY kimbaldb_dbo.latestrouting ({RoutingColumns}) FROM STDIN (FORMAT BINARY)", ct))
         {
             foreach (long index in indices)
             {

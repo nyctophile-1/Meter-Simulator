@@ -21,7 +21,10 @@ using Microsoft.Extensions.Options;
 using MudBlazor.Services;
 using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
+// "fleet …" is a one-shot shell command, not configuration: keep its paths away from the
+// command-line configuration provider, which would read "/tmp/spec.json" as a setting name.
+bool fleetCommand = FleetCommandLine.IsFleetCommand(args);
+var builder = WebApplication.CreateBuilder(fleetCommand ? [] : args);
 
 // Persistent, deploy-surviving folders live in the PARENT of the deployment folder (the content
 // root), so a redeploy that replaces the app folder never touches logs/ or data/. Layout:
@@ -279,6 +282,12 @@ MeterSimulator.Diagnostics.CoreLog.Configure(
                 migrated, defaultKey);
     }
 
+}
+
+if (fleetCommand)
+{
+    Environment.ExitCode = FleetCommandLine.Run(app.Services, args, Console.Out);
+    return;
 }
 
 if (!app.Environment.IsDevelopment())
