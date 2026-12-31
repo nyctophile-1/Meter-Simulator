@@ -153,6 +153,37 @@ public class BatchTrafficTests
         }
     }
 
+    [Theory]
+    [InlineData(BatchTrafficKind.BlockLoad, 900)]
+    [InlineData(BatchTrafficKind.Instantaneous, 1800)]
+    public async Task LateWakeAtSlotBoundaryStillSendsThatSlot(BatchTrafficKind kind, int period)
+    {
+        var f = new Fixture("2026-09-13T18:30:00Z", 3, kind, period);
+        var first = DateTimeOffset.Parse("2026-09-13T18:30:00Z");
+        var second = first.AddSeconds(period);
+
+        await f.Service.StartAsync(default);
+
+        try
+        {
+            await Until(() => f.Sender.Sent.Count == 3);
+
+            // The timer fires a moment after the boundary, as it does on a busy host.
+            f.Clock.Advance(second - f.Clock.GetUtcNow() + TimeSpan.FromMilliseconds(50));
+            await Until(() => f.Sender.Sent.Count == 6);
+
+            if (kind == BatchTrafficKind.BlockLoad)
+            {
+                Assert.Equal(second, f.Sender.Slots.Last());
+            }
+        }
+        finally
+        {
+            await f.Service.StopAsync(default);
+            f.Service.Dispose();
+        }
+    }
+
     [Fact]
     public async Task BlockLoadReportsMetersNotSentWhenCaptureWindowEnds()
     {

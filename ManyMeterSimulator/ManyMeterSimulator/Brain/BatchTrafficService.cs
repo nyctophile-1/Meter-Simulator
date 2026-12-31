@@ -126,6 +126,7 @@ public sealed class BatchTrafficService : BackgroundService
     {
         var key = (job.Batch.Id, job.Kind);
         var token = job.Stop.Token;
+        DateTimeOffset? previousEnd = null;
         try
         {
             while (true)
@@ -137,7 +138,7 @@ public sealed class BatchTrafficService : BackgroundService
                 {
                     blockPeriod = job.Kind == BatchTrafficKind.BlockLoad
                         ? _sender.BlockCapturePeriodSeconds(job.Batch) : BatchTrafficSchedule.WindowSeconds;
-                    window = BatchTrafficSchedule.Window(_clock.GetUtcNow(), job.Kind, _zone, blockPeriod);
+                    window = NextWindow(job.Kind, blockPeriod, previousEnd);
                 }
                 catch (Exception ex)
                 {
@@ -219,6 +220,7 @@ public sealed class BatchTrafficService : BackgroundService
                 _states[key] = new("Waiting for next window", sent, failed, skipped, window.End, firstError);
                 Changed?.Invoke();
                 if (window.End > _clock.GetUtcNow()) await Task.Delay(window.End - _clock.GetUtcNow(), _clock, token);
+                previousEnd = window.End;
 
                 async IAsyncEnumerable<long> DueMeters([EnumeratorCancellation] CancellationToken ct)
                 {
@@ -248,6 +250,27 @@ public sealed class BatchTrafficService : BackgroundService
             }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+    }
+
+    /// <summary>
+    /// The window that follows the one just finished. A wake-up a moment past the boundary would
+    /// otherwise round up and skip a whole slot.
+    /// </summary>
+    private BatchTrafficWindow NextWindow(BatchTrafficKind kind, int blockPeriod, DateTimeOffset? previousEnd)
+    {
+        var now = _clock.GetUtcNow();
+
+        if (previousEnd is { } end && end <= now)
+        {
+            var following = BatchTrafficSchedule.Window(end, kind, _zone, blockPeriod);
+
+            if (now < following.End)
+            {
+                return following;
+            }
+        }
+
+        return BatchTrafficSchedule.Window(now, kind, _zone, blockPeriod);
     }
 
     private sealed class Job(MeterBatch batch, BatchTrafficKind kind, CancellationTokenSource stop)
